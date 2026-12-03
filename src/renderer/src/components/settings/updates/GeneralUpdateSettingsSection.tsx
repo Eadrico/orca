@@ -1,4 +1,5 @@
 import type React from 'react'
+import { personalBuildBaseVersion } from '../../../../../shared/updater/release-channel'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useAppStore } from '../../../store/index'
@@ -42,6 +43,7 @@ export function GeneralUpdateSettingsSection({
   }
 
   const [appVersion, setAppVersion] = useState<string | null>(null)
+  const followsUpstream = personalBuildBaseVersion(appVersion) !== null
   const installTarget = useAppStore((s) => s.retainedUpdateTarget)
   const appIcon = useAppStore((s) => s.settings?.appIcon)
   const automaticUpdateMode = useAppStore((s) => resolveAutomaticUpdateMode(s.settings))
@@ -141,10 +143,17 @@ export function GeneralUpdateSettingsSection({
           'auto.components.settings.GeneralUpdateSettingsSection.6d27bd46e3',
           'Check for updates'
         )}
-        description={t(
-          'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
-        )}
+        description={
+          followsUpstream
+            ? t(
+                'updates.personalReleaseNotes',
+                'Get notified about official releases and review their notes.'
+              )
+            : t(
+                'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
+                'Check for app updates and install a newer Orca version.'
+              )
+        }
         keywords={['about', 'update', 'version', 'release notes', 'download']}
       >
         <UpdateStatusRow
@@ -156,9 +165,11 @@ export function GeneralUpdateSettingsSection({
           onRestart={handleRestartToUpdate}
         />
       </SearchableSetting>
-      {isWebClientLocation() ? null : <AutomaticUpdatesSetting appVersion={appVersion} />}
-      {showUpdateDelay ? <UpdateDelaySetting /> : null}
-      {channelSwitcherRevealed ? <ReleaseChannelSection /> : null}
+      {isWebClientLocation() || followsUpstream ? null : (
+        <AutomaticUpdatesSetting appVersion={appVersion} />
+      )}
+      {showUpdateDelay && !followsUpstream ? <UpdateDelaySetting /> : null}
+      {channelSwitcherRevealed && !followsUpstream ? <ReleaseChannelSection /> : null}
       <GeneralRemoteServerUpdates />
     </SettingsGroup>
   )

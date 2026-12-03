@@ -26691,6 +26691,7 @@
     }
   },
   "updates": {
+    "personalReleaseNotes": "Receba avisos das versões oficiais e consulte as notas de cada versão.",
     "installOnQuit": {
       "title": "Atualização pronta para instalar",
       "summary": "Saia do Orca. Reabra após a instalação.",

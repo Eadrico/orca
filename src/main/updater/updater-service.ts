@@ -1,4 +1,6 @@
-import type { BrowserWindow } from 'electron'
+import { app, type BrowserWindow } from 'electron'
+import { personalBuildBaseVersion } from '../../shared/updater/release-channel'
+import { UpstreamReleaseNotifier } from './upstream-release-notifier'
 import type {
   LinuxPackageInstallInstructions,
   UpdateCheckOptions,
@@ -16,7 +18,8 @@ import type { UpdateInstallMode } from './lifecycle/updater-state'
 import { setDesktopReportUpdateStatus } from '../orca-profiles/cloud-auth/desktop-client-report'
 import { registerUpdaterService } from './updater-service-slot'
 
-const updater = new UpdaterSetup()
+const baseVersion = personalBuildBaseVersion(app.getVersion())
+const updater = baseVersion ? new UpstreamReleaseNotifier(baseVersion) : new UpdaterSetup()
 setDesktopReportUpdateStatus(() => updater.getUpdateStatus())
 registerUpdaterService({
   getUpdateStatus: () => updater.getUpdateStatus(),
