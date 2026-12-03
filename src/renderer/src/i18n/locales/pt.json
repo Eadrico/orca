@@ -1753,7 +1753,9 @@
         "terminalControlledHint": "Definido pela interface do terminal.",
         "terminalControlledTooltip": "Usando a aparência da interface do terminal. Desative Usar aparência da interface do terminal para alterar isto.",
         "fontKeywordTypeface": "tipo de letra",
-        "fontKeywordTypography": "tipografia"
+        "fontKeywordTypography": "tipografia",
+        "briefActivity": "Menos distrações",
+        "briefActivityDescription": "Mostra uma frase curta enquanto o agente trabalha. Perguntas e pedidos de aprovação continuam visíveis."
       },
       "editorTheme": {
         "light": "Tema claro do editor",
@@ -32067,6 +32069,20 @@
       "submenuNote": "Sem suporte oficial. Ativado a seu critério.",
       "turnOff": "Desativar uso",
       "turnOnAction": "Ativar…"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Executando uma etapa…",
+      "review": "Conferindo os resultados…",
+      "plan": "Atualizando o plano…",
+      "reply": "Preparando a resposta…",
+      "search": "Pesquisando na web…",
+      "edit": "Editando arquivos…",
+      "coordinate": "Consultando outro agente…",
+      "think": "Pensando no pedido…",
+      "read": "Lendo arquivos…",
+      "find": "Buscando nos arquivos…"
     }
   }
 }

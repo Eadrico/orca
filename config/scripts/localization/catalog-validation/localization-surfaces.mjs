@@ -36,6 +36,14 @@ export const LOCALIZATION_SURFACES = {
         'accounts',
         'agent-session-usage-account-label.ts'
       ),
+      path.join(
+        'src',
+        'shared',
+        'native-chat',
+        'transcript',
+        'row-content',
+        'native-chat-brief-activity.ts'
+      ),
       USAGE_STATUS_COPY_ROOT
     ],
     runtimeRequiredPath: path.join('src', 'renderer', 'src', 'i18n', 'en-runtime-required.json'),
@@ -80,6 +88,14 @@ export const LOCALIZATION_SURFACES = {
         'lifecycle',
         'accounts',
         'agent-session-usage-account-label.ts'
+      ),
+      path.join(
+        'src',
+        'shared',
+        'native-chat',
+        'transcript',
+        'row-content',
+        'native-chat-brief-activity.ts'
       ),
       USAGE_STATUS_COPY_ROOT
     ],

@@ -1395,6 +1395,18 @@
       "manage": "Gerenciar servidores MCP",
       "stillFailing": "Continua falhando após reconectar.",
       "needsNewerOrca": "Atualize o Orca em {{host}} para gerenciar os servidores MCP aqui."
+    },
+    "briefActivity": {
+      "step": "Executando uma etapa…",
+      "review": "Conferindo os resultados…",
+      "plan": "Atualizando o plano…",
+      "reply": "Preparando a resposta…",
+      "search": "Pesquisando na web…",
+      "edit": "Editando arquivos…",
+      "coordinate": "Consultando outro agente…",
+      "think": "Pensando no pedido…",
+      "read": "Lendo arquivos…",
+      "find": "Buscando nos arquivos…"
     }
   },
   "common": {
@@ -4372,10 +4384,13 @@
       "spacingCompact": "Compacto",
       "spacingDefault": "Padrão",
       "spacingRelaxed": "Amplo",
-      "reset": "Restaurar configurações de texto",
       "previewQuestion": "Por que o teste de retomada está instável?",
       "previewTools": "Leu 3 arquivos · Executou pnpm test",
-      "previewAnswer": "O teste aguarda `setTimeout(0)` enquanto o stream ainda está fazendo flush, então só passa quando o flush termina primeiro."
+      "previewAnswer": "O teste aguarda `setTimeout(0)` enquanto o stream ainda está fazendo flush, então só passa quando o flush termina primeiro.",
+      "layout": "Layout",
+      "resetAppearance": "Redefinir aparência da conversa",
+      "briefActivity": "Menos distrações",
+      "briefActivityDescription": "Mostra uma frase curta enquanto o agente trabalha. Perguntas e pedidos de aprovação continuam visíveis."
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Não foi possível carregar as configurações de entrega. Reabra esta tela para tentar novamente.",

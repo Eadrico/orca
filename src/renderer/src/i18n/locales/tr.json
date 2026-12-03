@@ -972,7 +972,9 @@
         "softer": "Daha yumuşak",
         "sharper": "Daha keskin",
         "terminalControlledHint": "Terminal arayüzü tarafından belirlenir.",
-        "terminalControlledTooltip": "Terminal arayüzünüzle eşleşiyor. Değiştirmek için Terminal arayüzüyle eşleştir seçeneğini kapatın."
+        "terminalControlledTooltip": "Terminal arayüzünüzle eşleşiyor. Değiştirmek için Terminal arayüzüyle eşleştir seçeneğini kapatın.",
+        "briefActivity": "Daha az dikkat dağıtıcı öğe",
+        "briefActivityDescription": "Ajan çalışırken kısa bir durum iletisi gösterir. Sorular ve onay istekleri görünür kalır."
       },
       "editorTheme": {
         "light": "Açık düzenleyici teması",
@@ -31568,6 +31570,20 @@
       "submenuNote": "Resmi olarak desteklenmez. Kendi tercihinizle açıldı.",
       "turnOff": "Kullanımı kapat",
       "turnOnAction": "Aç…"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Bir adım yürütülüyor…",
+      "review": "Sonuçlar inceleniyor…",
+      "plan": "Plan güncelleniyor…",
+      "reply": "Yanıt hazırlanıyor…",
+      "search": "Web’de aranıyor…",
+      "edit": "Dosyalar düzenleniyor…",
+      "coordinate": "Başka bir ajana danışılıyor…",
+      "think": "İstek değerlendiriliyor…",
+      "read": "Dosyalar okunuyor…",
+      "find": "Dosyalarda aranıyor…"
     }
   }
 }

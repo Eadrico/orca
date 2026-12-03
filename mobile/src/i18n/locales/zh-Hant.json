@@ -1348,6 +1348,18 @@
       "manage": "管理 MCP 伺服器",
       "stillFailing": "重新連線後仍然失敗。",
       "needsNewerOrca": "請更新 {{host}} 上的 Orca，才能在此管理 MCP 伺服器。"
+    },
+    "briefActivity": {
+      "step": "正在執行步驟…",
+      "review": "正在檢查結果…",
+      "plan": "正在更新計畫…",
+      "reply": "正在準備回覆…",
+      "search": "正在搜尋網頁…",
+      "edit": "正在編輯檔案…",
+      "coordinate": "正在詢問其他代理程式…",
+      "think": "正在思考請求…",
+      "read": "正在讀取檔案…",
+      "find": "正在搜尋檔案…"
     }
   },
   "common": {
@@ -4234,10 +4246,13 @@
       "spacingCompact": "緊密",
       "spacingDefault": "預設",
       "spacingRelaxed": "寬鬆",
-      "reset": "重設文字設定",
       "previewQuestion": "為什麼恢復測試不穩定？",
       "previewTools": "讀取了 3 個檔案 · 執行了 pnpm test",
-      "previewAnswer": "串流還在將緩衝資料寫出時，測試就開始等待 `setTimeout(0)`，因此只有資料先寫完，測試才會通過。"
+      "previewAnswer": "串流還在將緩衝資料寫出時，測試就開始等待 `setTimeout(0)`，因此只有資料先寫完，測試才會通過。",
+      "layout": "版面配置",
+      "resetAppearance": "重設聊天外觀",
+      "briefActivity": "減少干擾",
+      "briefActivityDescription": "代理程式工作時只顯示一行簡短狀態。問題和核准請求仍會顯示。"
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "無法載入通知傳送設定。請重新開啟此畫面再試一次。",

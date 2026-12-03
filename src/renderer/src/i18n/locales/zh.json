@@ -228,7 +228,9 @@
         "sharper": "更清晰",
         "terminalControlledHint": "由终端界面设置",
         "terminalControlledTooltip": "正在匹配终端外观，要更改此项，请关闭“匹配终端外观”",
-        "resetKeyword": "重置"
+        "resetKeyword": "重置",
+        "briefActivity": "减少干扰",
+        "briefActivityDescription": "智能体工作时仅显示一行简短状态。问题和审批请求仍会显示。"
       },
       "editorTheme": {
         "light": "浅色编辑器主题",
@@ -31218,6 +31220,20 @@
       "submenuNote": "官方不支持。已由您自行开启。",
       "turnOff": "关闭用量",
       "turnOnAction": "开启…"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "正在执行步骤…",
+      "review": "正在检查结果…",
+      "plan": "正在更新计划…",
+      "reply": "正在准备回复…",
+      "search": "正在搜索网页…",
+      "edit": "正在编辑文件…",
+      "coordinate": "正在咨询其他智能体…",
+      "think": "正在思考请求…",
+      "read": "正在读取文件…",
+      "find": "正在搜索文件…"
     }
   }
 }

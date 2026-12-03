@@ -1348,6 +1348,18 @@
       "manage": "MCP サーバーを管理",
       "stillFailing": "再接続後も失敗しています。",
       "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の Orca を更新してください。"
+    },
+    "briefActivity": {
+      "step": "作業を進めています…",
+      "review": "結果を確認しています…",
+      "plan": "計画を更新しています…",
+      "reply": "返信を準備しています…",
+      "search": "ウェブを検索しています…",
+      "edit": "ファイルを編集しています…",
+      "coordinate": "別のAgentに確認しています…",
+      "think": "依頼の内容を検討しています…",
+      "read": "ファイルを読んでいます…",
+      "find": "ファイルを検索しています…"
     }
   },
   "common": {
@@ -4234,10 +4246,13 @@
       "spacingCompact": "コンパクト",
       "spacingDefault": "デフォルト",
       "spacingRelaxed": "ゆったり",
-      "reset": "テキスト設定をリセット",
       "previewQuestion": "再開のテストが不安定なのはなぜ？",
       "previewTools": "3 件のファイルを読み込み · pnpm test を実行",
-      "previewAnswer": "ストリームがまだフラッシュ中なのにテストが `setTimeout(0)` を待っているため、フラッシュが先に終わったときしか成功しません。"
+      "previewAnswer": "ストリームがまだフラッシュ中なのにテストが `setTimeout(0)` を待っているため、フラッシュが先に終わったときしか成功しません。",
+      "layout": "レイアウト",
+      "resetAppearance": "チャットの外観をリセット",
+      "briefActivity": "作業表示を簡略化",
+      "briefActivityDescription": "Agentの作業中は短い状況説明を表示します。質問と承認リクエストは引き続き表示されます。"
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "通知の配信設定を読み込めませんでした。再試行するには、この画面を開き直してください。",

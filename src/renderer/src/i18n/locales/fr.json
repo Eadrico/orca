@@ -606,7 +606,9 @@
         "terminalControlledHint": "Défini par l’interface du terminal.",
         "terminalControlledTooltip": "Suit l’interface du terminal. Désactivez Utiliser l’interface du terminal pour le modifier.",
         "fontKeywordTypeface": "police de caractères",
-        "fontKeywordTypography": "typographie"
+        "fontKeywordTypography": "typographie",
+        "briefActivity": "Moins de distractions",
+        "briefActivityDescription": "Affiche un bref état pendant que l’agent travaille. Les questions et demandes d’approbation restent visibles."
       },
       "editorTheme": {
         "light": "Thème clair de l’éditeur",
@@ -31634,6 +31636,20 @@
       "submenuNote": "Non officiellement pris en charge. Activé à votre discrétion.",
       "turnOff": "Désactiver l'utilisation",
       "turnOnAction": "Activer…"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Étape en cours…",
+      "review": "Vérification des résultats…",
+      "plan": "Mise à jour du plan…",
+      "reply": "Préparation de la réponse…",
+      "search": "Recherche sur le Web…",
+      "edit": "Modification des fichiers…",
+      "coordinate": "Consultation d’un autre agent…",
+      "think": "Réflexion en cours…",
+      "read": "Lecture des fichiers…",
+      "find": "Recherche dans les fichiers…"
     }
   }
 }

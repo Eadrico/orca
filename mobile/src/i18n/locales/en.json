@@ -89,10 +89,13 @@
       "spacingCompact": "Compact",
       "spacingDefault": "Default",
       "spacingRelaxed": "Relaxed",
-      "reset": "Reset text settings",
       "previewQuestion": "Why is the resume test flaky?",
       "previewTools": "Read 3 files · Ran pnpm test",
-      "previewAnswer": "The test waits on `setTimeout(0)` while the stream is still flushing, so it passes only when the flush wins."
+      "previewAnswer": "The test waits on `setTimeout(0)` while the stream is still flushing, so it passes only when the flush wins.",
+      "layout": "Layout",
+      "resetAppearance": "Reset chat appearance",
+      "briefActivity": "Fewer distractions",
+      "briefActivityDescription": "Show one short status while the agent works. Questions and approvals still appear."
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Could not load delivery settings. Reopen this screen to retry.",
@@ -4501,6 +4504,18 @@
       "always": "Always allow {{server}}",
       "deny": "Deny",
       "thisServer": "this server"
+    },
+    "briefActivity": {
+      "step": "Working on a step…",
+      "review": "Reviewing the results…",
+      "plan": "Updating the plan…",
+      "reply": "Preparing a reply…",
+      "search": "Searching the web…",
+      "edit": "Editing files…",
+      "coordinate": "Checking with another agent…",
+      "think": "Thinking it through…",
+      "read": "Reading files…",
+      "find": "Searching files…"
     }
   },
   "sourceControl": {

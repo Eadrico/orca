@@ -1,3 +1,8 @@
+import {
+  briefNativeChatActivity,
+  briefNativeChatRows
+} from '../../../src/shared/native-chat/transcript/row-content/native-chat-brief-activity'
+import { useNativeChatTextSettingsFollowingShell } from '../session/native-chat/preferences/native-chat-text-settings'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { memo, useEffect, useMemo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
@@ -147,10 +152,18 @@ export function MobileBotGroupTurn({
     [items]
   )
   const fullContent = useMobileNativeChatMessageDetail(rawMessages, source)
-  const messages = useMemo(
-    () => foldMobileNativeChatMessages(fullContent.messages, turn.agent),
-    [fullContent.messages, turn.agent]
-  )
+  const { briefActivity } = useNativeChatTextSettingsFollowingShell()
+  const { messages, activity, update } = useMemo(() => {
+    const folded = foldMobileNativeChatMessages(fullContent.messages, turn.agent)
+    if (!briefActivity || !working) {
+      return { messages: folded, activity: undefined, update: undefined }
+    }
+    return briefNativeChatRows(
+      { messages: folded, turnKeys: folded.map(() => turn.operationId) },
+      turn.operationId,
+      undefined
+    )
+  }, [briefActivity, fullContent.messages, turn.agent, turn.operationId, working])
   const visuals = useMobileNativeChatVisualRenderer(source)
   const itemSource = useMemo(
     () => ({ ...source, messageDetail: fullContent.detail }),
@@ -229,7 +242,11 @@ export function MobileBotGroupTurn({
                         : turn.error
                           ? t('bots.groups.notStarted', 'Not started')
                           : t('bots.groups.starting', 'Starting…')
-                      : undefined
+                      : briefActivity && working
+                        ? (update ??
+                          briefNativeChatActivity(activity, t) ??
+                          t('chat.turnStatus.working', 'Working…'))
+                        : undefined
                 }
                 startedAt={clock?.startedAt ?? null}
                 workedSeconds={clock && working ? null : (clock?.durationMs ?? 0) / 1000}

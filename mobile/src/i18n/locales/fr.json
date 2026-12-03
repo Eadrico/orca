@@ -1395,6 +1395,18 @@
         "handedOff": "Transféré",
         "task": "Tâche"
       }
+    },
+    "briefActivity": {
+      "step": "Étape en cours…",
+      "review": "Vérification des résultats…",
+      "plan": "Mise à jour du plan…",
+      "reply": "Préparation de la réponse…",
+      "search": "Recherche sur le Web…",
+      "edit": "Modification des fichiers…",
+      "coordinate": "Consultation d’un autre agent…",
+      "think": "Réflexion en cours…",
+      "read": "Lecture des fichiers…",
+      "find": "Recherche dans les fichiers…"
     }
   },
   "common": {
@@ -4372,10 +4384,13 @@
       "spacingCompact": "Compact",
       "spacingDefault": "Par défaut",
       "spacingRelaxed": "Aéré",
-      "reset": "Réinitialiser les paramètres du texte",
       "previewQuestion": "Pourquoi le test de reprise est-il instable ?",
       "previewTools": "3 fichiers lus · pnpm test exécuté",
-      "previewAnswer": "Le test attend `setTimeout(0)` alors que le flux est encore en cours de vidage, il ne passe donc que si le vidage gagne la course."
+      "previewAnswer": "Le test attend `setTimeout(0)` alors que le flux est encore en cours de vidage, il ne passe donc que si le vidage gagne la course.",
+      "layout": "Mise en page",
+      "resetAppearance": "Réinitialiser l’apparence du chat",
+      "briefActivity": "Moins de distractions",
+      "briefActivityDescription": "Affiche un bref état pendant que l’agent travaille. Les questions et demandes d’approbation restent visibles."
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Impossible de charger les paramètres de réception. Rouvrez cet écran pour réessayer.",

@@ -8,6 +8,7 @@ export type NativeChatAppearanceSettings = {
   /** Code text size in px, 10–18; absent = 12. */
   codeFontSize?: number
   /** Transcript and composer width; absent = comfortable (46rem). */
+  briefActivity?: boolean
   width?: 'comfortable' | 'wide' | 'full'
   /** Chat contrast, 50–150; absent = 100. */
   contrast?: number
@@ -118,6 +119,7 @@ export function normalizeNativeChatAppearanceSettings(
             'fontSize',
             'codeFontSize',
             'width',
+            'briefActivity',
             'contrast',
             'matchTerminalInterface'
           ].includes(key)
@@ -126,6 +128,7 @@ export function normalizeNativeChatAppearanceSettings(
     ...(fontFamily ? { fontFamily } : {}),
     ...(fontSize !== DEFAULT_NATIVE_CHAT_FONT_SIZE ? { fontSize } : {}),
     ...(codeFontSize !== DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE ? { codeFontSize } : {}),
+    ...('briefActivity' in value && value.briefActivity === true ? { briefActivity: true } : {}),
     ...(width ? { width } : {}),
     ...(contrast !== DEFAULT_NATIVE_CHAT_CONTRAST ? { contrast } : {}),
     ...(matchTerminalInterface ? { matchTerminalInterface } : {})
@@ -141,6 +144,7 @@ export function resolveNativeChatAppearanceSettings(
     fontFamily: normalized?.fontFamily ?? '',
     fontSize: normalized?.fontSize ?? DEFAULT_NATIVE_CHAT_FONT_SIZE,
     codeFontSize: normalized?.codeFontSize ?? DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE,
+    briefActivity: normalized?.briefActivity === true,
     width: normalized?.width ?? 'comfortable',
     contrast: normalized?.contrast ?? DEFAULT_NATIVE_CHAT_CONTRAST,
     matchTerminalInterface: normalized?.matchTerminalInterface ?? false
@@ -159,6 +163,7 @@ export function resetNativeChatAppearanceSettings(
             'fontSize',
             'codeFontSize',
             'width',
+            'briefActivity',
             'contrast',
             'matchTerminalInterface'
           ].includes(key)

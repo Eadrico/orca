@@ -60,6 +60,7 @@ export default function NativeChatSettingsScreen({ onBack }: { onBack?: () => vo
   const fonts = fontOptions(t)
 
   const { defaultView, setDefaultView } = useMobileDefaultSessionViewPreference()
+  const briefLabel = t('settings.nativeChatText.briefActivity', 'Fewer distractions')
   const chatDefault = defaultView === 'chat'
   const label = t('settings.nativeChatSettingsScreen.openInChat', 'Open agent sessions in chat')
 
@@ -128,6 +129,27 @@ export default function NativeChatSettingsScreen({ onBack }: { onBack?: () => vo
         </SettingsSection>
 
         <SettingsSection
+          title={t('settings.nativeChatText.layout', 'Layout')}
+          footer={t(
+            'settings.nativeChatText.briefActivityDescription',
+            'Show one short status while the agent works. Questions and approvals still appear.'
+          )}
+        >
+          <ListRow
+            title={briefLabel}
+            accessory={
+              <MobileSwitch
+                accessibilityLabel={briefLabel}
+                value={settings.briefActivity === true}
+                onValueChange={(briefActivity) =>
+                  void updateNativeChatTextSettings({ briefActivity })
+                }
+              />
+            }
+          />
+        </SettingsSection>
+
+        <SettingsSection
           footer={t(
             'settings.nativeChatSettingsScreen.defaultViewFooter',
             'Switch one session from its long-press menu.'
@@ -150,7 +172,7 @@ export default function NativeChatSettingsScreen({ onBack }: { onBack?: () => vo
           <SettingsSection>
             <ListRow
               key="reset"
-              title={t('settings.nativeChatText.reset', 'Reset text settings')}
+              title={t('settings.nativeChatText.resetAppearance', 'Reset chat appearance')}
               onPress={() => void resetNativeChatTextSettings()}
               testID="chat-text-reset"
             />

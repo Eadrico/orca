@@ -76,6 +76,15 @@ const getChatAppearanceCatalog = createLocalizedCatalog(
         ),
         keywords: [translate('settings.appearance.chat.title', 'Chat UI')]
       },
+      briefActivity: {
+        targetSectionId: 'chat-brief-activity',
+        title: translate('settings.appearance.chat.briefActivity', 'Fewer distractions'),
+        description: translate(
+          'settings.appearance.chat.briefActivityDescription',
+          'Show one short status while the agent works. Questions and approvals still appear.'
+        ),
+        keywords: translateSearchKeyword('settings.appearance.chat.title', 'Chat UI')
+      },
       width: {
         targetSectionId: 'chat-width',
         title: translate('settings.appearance.chat.width', 'Width'),

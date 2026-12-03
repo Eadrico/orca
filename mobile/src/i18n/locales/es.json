@@ -1395,6 +1395,18 @@
       "always": "Permitir siempre {{server}}",
       "deny": "Denegar",
       "thisServer": "este servidor"
+    },
+    "briefActivity": {
+      "step": "Ejecutando un paso…",
+      "review": "Revisando los resultados…",
+      "plan": "Actualizando el plan…",
+      "reply": "Preparando una respuesta…",
+      "search": "Buscando en la web…",
+      "edit": "Editando archivos…",
+      "coordinate": "Consultando a otro agente…",
+      "think": "Pensando en la solicitud…",
+      "read": "Leyendo archivos…",
+      "find": "Buscando en los archivos…"
     }
   },
   "common": {
@@ -4372,10 +4384,13 @@
       "spacingCompact": "Compacto",
       "spacingDefault": "Predeterminado",
       "spacingRelaxed": "Amplio",
-      "reset": "Restablecer ajustes de texto",
       "previewQuestion": "¿Por qué es inestable la prueba de reanudación?",
       "previewTools": "Se leyeron 3 archivos · Se ejecutó pnpm test",
-      "previewAnswer": "La prueba espera a `setTimeout(0)` mientras el flujo aún se está vaciando, así que solo pasa cuando el vaciado gana."
+      "previewAnswer": "La prueba espera a `setTimeout(0)` mientras el flujo aún se está vaciando, así que solo pasa cuando el vaciado gana.",
+      "layout": "Diseño",
+      "resetAppearance": "Restablecer la apariencia del chat",
+      "briefActivity": "Menos distracciones",
+      "briefActivityDescription": "Muestra una frase breve mientras el agente trabaja. Las preguntas y solicitudes de aprobación siguen visibles."
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "No se pudo cargar la configuración de entrega. Vuelve a abrir esta pantalla para reintentarlo.",
