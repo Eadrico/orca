@@ -4372,7 +4372,6 @@
       "spacingCompact": "Kompakt",
       "spacingDefault": "Standard",
       "spacingRelaxed": "Weit",
-      "reset": "Texteinstellungen zurücksetzen",
       "previewQuestion": "Warum schlägt der Resume-Test sporadisch fehl?",
       "previewTools": "3 Dateien gelesen · pnpm test ausgeführt",
       "previewAnswer": "Der Test wartet auf `setTimeout(0)`, während der Stream noch geleert wird, und besteht daher nur, wenn der Flush zuerst fertig ist.",

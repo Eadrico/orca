@@ -4357,7 +4357,6 @@
       "spacingCompact": "コンパクト",
       "spacingDefault": "デフォルト",
       "spacingRelaxed": "ゆったり",
-      "reset": "テキスト設定をリセット",
       "previewQuestion": "再開のテストが不安定なのはなぜ？",
       "previewTools": "3 件のファイルを読み込み · pnpm test を実行",
       "previewAnswer": "ストリームがまだフラッシュ中なのにテストが `setTimeout(0)` を待っているため、フラッシュが先に終わったときしか成功しません。",

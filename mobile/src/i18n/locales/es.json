@@ -4495,7 +4495,6 @@
       "spacingCompact": "Compacto",
       "spacingDefault": "Predeterminado",
       "spacingRelaxed": "Amplio",
-      "reset": "Restablecer ajustes de texto",
       "previewQuestion": "¿Por qué es inestable la prueba de reanudación?",
       "previewTools": "Se leyeron 3 archivos · Se ejecutó pnpm test",
       "previewAnswer": "La prueba espera a `setTimeout(0)` mientras el flujo aún se está vaciando, así que solo pasa cuando el vaciado gana.",

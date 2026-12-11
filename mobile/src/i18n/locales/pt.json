@@ -4495,7 +4495,6 @@
       "spacingCompact": "Compacto",
       "spacingDefault": "Padrão",
       "spacingRelaxed": "Amplo",
-      "reset": "Restaurar configurações de texto",
       "previewQuestion": "Por que o teste de retomada está instável?",
       "previewTools": "Leu 3 arquivos · Executou pnpm test",
       "previewAnswer": "O teste aguarda `setTimeout(0)` enquanto o stream ainda está fazendo flush, então só passa quando o flush termina primeiro.",

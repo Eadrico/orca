@@ -103,7 +103,6 @@
       "spacingCompact": "Compact",
       "spacingDefault": "Default",
       "spacingRelaxed": "Relaxed",
-      "reset": "Reset text settings",
       "previewQuestion": "Why is the resume test flaky?",
       "previewTools": "Read 3 files · Ran pnpm test",
       "previewAnswer": "The test waits on `setTimeout(0)` while the stream is still flushing, so it passes only when the flush wins.",
