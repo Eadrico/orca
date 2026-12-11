@@ -131,10 +131,10 @@ export function NativeChatMessageList({
   const loadedMessageIds = useMemo(() => new Set(saved.map(({ id }) => id)), [saved])
   const taskListPredecessors = useNativeChatTaskListPredecessors(messages)
   const { liveTurnKey } = turnRows
-  const shown = useNativeChatShownRows(turnRows)
+  const shown = useNativeChatShownRows(turnRows, working, receipts, turnActivity?.text)
   const { messages: rows, turnKeys, structureMessages } = shown
-  const latestTurnKey = turnKeys.findLast((key) => key !== undefined)
   const showTurnDiffs = useAppStore((state) => nativeChatShowsTurnDiffSummary(state.settings))
+  const latestTurnKey = turnKeys.findLast((key) => key !== undefined)
   const turns = scope.conversationTurns
   const turnDiffs = useNativeChatTurnDiffs(showTurnDiffs && !turnBot ? turns : null, rowsInOrder)
   const openedPullRequests = useNativeChatTurnOpenedPullRequests(turns, rowsInOrder)
@@ -187,7 +187,7 @@ export function NativeChatMessageList({
       tailRow,
       thinking: turnStatuses.active?.thinking === true,
       stopping,
-      activityText: turnActivity?.text,
+      ...shown.line,
       retry: turnActivity?.retry ?? null,
       waitingFor,
       delivering
@@ -396,7 +396,10 @@ export function NativeChatMessageList({
             </div>
           </NativeChatTranscriptViewport>
           {workerChip}
-          <NativeChatDockedTaskList key={session.sessionId} messages={messages} />
+          <NativeChatDockedTaskList
+            key={session.sessionId}
+            messages={shown.line.brief ? [] : messages}
+          />
         </div>
       </NativeChatPullRequestChangeContext.Provider>
     </NativeChatBotHomeScope>

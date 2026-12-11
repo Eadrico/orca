@@ -983,7 +983,9 @@
         "sharper": "Schärfer",
         "terminalControlledHint": "Durch die Terminal-Oberfläche festgelegt.",
         "terminalControlledTooltip": "An die Terminal-Oberfläche angepasst. Zum Ändern „An Terminal-Oberfläche anpassen“ deaktivieren.",
-        "resetKeyword": "zurücksetzen"
+        "resetKeyword": "zurücksetzen",
+        "briefActivity": "Weniger Ablenkungen",
+        "briefActivityDescription": "Zeigt einen kurzen Status, während der Agent arbeitet. Fragen und Genehmigungsanfragen bleiben sichtbar."
       },
       "editorTheme": {
         "light": "Helles Editor-Design",
@@ -31649,6 +31651,20 @@
   "statusBar": {
     "plugins": {
       "unavailableOnPage": "Auf dieser Seite nicht verfügbar"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Arbeitsschritt läuft…",
+      "review": "Ergebnisse werden geprüft…",
+      "plan": "Plan wird aktualisiert…",
+      "reply": "Antwort wird vorbereitet…",
+      "search": "Web wird durchsucht…",
+      "edit": "Dateien werden bearbeitet…",
+      "coordinate": "Rücksprache mit einem anderen Agenten…",
+      "think": "Anfrage wird durchdacht…",
+      "read": "Dateien werden gelesen…",
+      "find": "Dateien werden durchsucht…"
     }
   }
 }

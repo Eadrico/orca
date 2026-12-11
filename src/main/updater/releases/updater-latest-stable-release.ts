@@ -12,7 +12,7 @@ import { isHeldForDaemonProtocol } from './updater-daemon-protocol-hold'
 const LATEST_RELEASE_URL = 'https://github.com/stablyai/orca/releases/latest'
 let inFlightLatestReleaseTag: Promise<string | null> | null = null
 
-async function resolveLatestStableTagName(signal?: AbortSignal): Promise<string | null> {
+export async function fetchPublishedStableReleaseTag(signal?: AbortSignal): Promise<string | null> {
   if (signal?.aborted) {
     return null
   }
@@ -69,7 +69,7 @@ export async function fetchLatestStableReleaseTag(
     return { tag: null }
   }
   try {
-    const tag = await resolveLatestStableTagName(options.signal)
+    const tag = await fetchPublishedStableReleaseTag(options.signal)
     if (!tag) {
       return { tag: null }
     }

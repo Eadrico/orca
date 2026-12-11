@@ -53,6 +53,7 @@ export function useNativeChatTranscriptSlots({
     tailRow: 'awaiting-input' | 'activity' | null
     thinking: boolean
     stopping?: boolean
+    brief?: boolean
     activityText?: string | null
     retry?: AgentSessionTurnRetryActivity | null
     waitingFor?: string | null
@@ -165,6 +166,7 @@ export function useNativeChatTranscriptSlots({
     thinking,
     stopping = false,
     activityText,
+    brief,
     retry = null,
     waitingFor,
     delivering
@@ -190,6 +192,7 @@ export function useNativeChatTranscriptSlots({
     () =>
       nativeChatLiveLine({
         draws,
+        brief,
         thinking,
         stopping,
         activityText,
@@ -207,6 +210,7 @@ export function useNativeChatTranscriptSlots({
       }),
     [
       activityText,
+      brief,
       retry,
       waitingFor,
       delivering,
@@ -233,7 +237,7 @@ export function useNativeChatTranscriptSlots({
       turnKeys,
       liveTurnKey,
       receipts,
-      turnStatuses,
+      turnStatuses: brief && turnStatuses.active ? { ...turnStatuses, active: null } : turnStatuses,
       turnDiffs,
       openedPullRequests,
       expandedTurnKeys,
@@ -253,6 +257,7 @@ export function useNativeChatTranscriptSlots({
       timedRows: botChat ? timedRows : undefined
     }),
     [
+      brief,
       botAnswers,
       botChat,
       unfoldedForFind,

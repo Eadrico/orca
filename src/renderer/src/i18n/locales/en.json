@@ -1120,7 +1120,9 @@
         "softer": "Softer",
         "sharper": "Sharper",
         "terminalControlledHint": "Set by terminal interface.",
-        "terminalControlledTooltip": "Matching your terminal interface. Turn off Match terminal interface to change this."
+        "terminalControlledTooltip": "Matching your terminal interface. Turn off Match terminal interface to change this.",
+        "briefActivity": "Fewer distractions",
+        "briefActivityDescription": "Show one short status while the agent works. Questions and approvals still appear."
       },
       "editorTheme": {
         "light": "Light editor theme",
@@ -28061,7 +28063,8 @@
       "deadline": "Restart by {{deadline}}. Orca saves your sessions before restarting.",
       "download": "Open downloads"
     },
-    "remoteUpdateBusy": "This server is already updating. Check again once it finishes."
+    "remoteUpdateBusy": "This server is already updating. Check again once it finishes.",
+    "personalReleaseNotes": "Get notified about official releases and review their notes."
   },
   "jira": {
     "connect": {
@@ -33988,6 +33991,20 @@
       "open": "Open",
       "alwaysAllow": "Always allow {{host}}",
       "cancel": "Cancel"
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Working on a step…",
+      "review": "Reviewing the results…",
+      "plan": "Updating the plan…",
+      "reply": "Preparing a reply…",
+      "search": "Searching the web…",
+      "edit": "Editing files…",
+      "coordinate": "Checking with another agent…",
+      "think": "Thinking it through…",
+      "read": "Reading files…",
+      "find": "Searching files…"
     }
   }
 }
