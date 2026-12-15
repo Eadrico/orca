@@ -2152,7 +2152,9 @@
         "terminalControlledTooltip": "Usando a aparência da interface do terminal. Desative Usar aparência da interface do terminal para alterar isto.",
         "fontKeywordTypeface": "tipo de letra",
         "fontKeywordTypography": "tipografia",
-        "resetKeyword": "redefinir"
+        "resetKeyword": "redefinir",
+        "briefActivity": "Menos distrações",
+        "briefActivityDescription": "Mostra uma frase curta enquanto o agente trabalha. Perguntas e pedidos de aprovação continuam visíveis."
       },
       "editorTheme": {
         "light": "Tema claro do editor",
@@ -29199,7 +29201,8 @@
       "deadline": "Reinicie até {{deadline}}. O Orca salva suas sessões antes de reiniciar.",
       "download": "Abrir downloads"
     },
-    "remoteUpdateBusy": "Este servidor já está sendo atualizado. Verifique novamente quando terminar."
+    "remoteUpdateBusy": "Este servidor já está sendo atualizado. Verifique novamente quando terminar.",
+    "personalReleaseNotes": "Receba avisos das versões oficiais e consulte as notas de cada versão."
   },
   "jira": {
     "connect": {
@@ -35919,6 +35922,20 @@
       "hostStopped": "{{host}} está parado. Inicie-o em {{machine}} para usar estes encaminhamentos.",
       "hostAsleep": "{{host}} está suspenso. Estes encaminhamentos voltam a funcionar assim que ele for despertado: abra um terminal nele para despertá-lo.",
       "hostNeedsUpdate": "{{host}} precisa de uma atualização em {{machine}} para que estes encaminhamentos funcionem."
+    }
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Executando uma etapa…",
+      "review": "Conferindo os resultados…",
+      "plan": "Atualizando o plano…",
+      "reply": "Preparando a resposta…",
+      "search": "Pesquisando na web…",
+      "edit": "Editando arquivos…",
+      "coordinate": "Consultando outro agente…",
+      "think": "Pensando no pedido…",
+      "read": "Lendo arquivos…",
+      "find": "Buscando nos arquivos…"
     }
   }
 }
