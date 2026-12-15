@@ -276,10 +276,14 @@ export class RuntimeMobileNotificationController {
 
   async dispatchPlugin(input: {
     pluginId: string
+    cleanBotInbox?: boolean
     title: string
     body?: string
   }): Promise<{ delivered: boolean }> {
-    const title = `${input.pluginId}: ${input.title}`
+    const title =
+      input.pluginId === 'local.bot-inbox' && input.cleanBotInbox
+        ? input.title
+        : `${input.pluginId}: ${input.title}`
     const body = input.body ?? ''
     let delivered = false
     try {

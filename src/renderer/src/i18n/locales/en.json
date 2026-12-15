@@ -2583,6 +2583,10 @@
       }
     },
     "notifications": {
+      "cleanInbox": {
+        "label": "Fewer distractions",
+        "description": "Show Bot Inbox alerts in Portuguese without the plugin ID or task number."
+      },
       "dockUnreadBadge": {
         "label": "Unread count on Dock icon",
         "description": "Show how many workspaces have unread activity on the Dock icon. Off by default.",
