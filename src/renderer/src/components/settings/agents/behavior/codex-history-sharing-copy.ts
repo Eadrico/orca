@@ -2,6 +2,10 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { searchKeywords } from '../../search/settings-search-keywords'
 
+export function getCodexHistoryIsolationTitle(t: Translate = translate): string {
+  return t('settings.agents.codexIsolation.title', 'Isolate Codex history')
+}
+
 export function getCodexHistorySharingTitle(t: Translate = translate): string {
   return t('settings.agents.codexHistorySharing.title', 'Share Codex history across accounts')
 }
@@ -41,4 +45,16 @@ export function getCodexHistorySharingSearchKeywords(): string[] {
     { key: 'auto.components.settings.agents.search.9f3becc4e8', fallback: 'shared' },
     { key: 'auto.components.settings.accounts.search.06662af91e', fallback: 'account' }
   ])
+}
+
+export function getCodexHistorySearchEntries() {
+  const keywords = getCodexHistorySharingSearchKeywords()
+  return [
+    { title: getCodexHistoryIsolationTitle(), keywords },
+    {
+      title: getCodexHistorySharingTitle(),
+      description: getCodexHistorySharingDescription(),
+      keywords
+    }
+  ]
 }

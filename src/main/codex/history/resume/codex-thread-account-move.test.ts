@@ -1,7 +1,23 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'
+import {
+  appendFile,
+  link,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  utimes,
+  writeFile
+} from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  isolatesCodexHistory,
+  isCodexHistorySharedAcrossAccounts
+} from '../../../../shared/settings/codex-history-isolation'
+import { requirePrivateCodexHome, detachLinkedCodexRollout } from '../codex-private-history'
+import { prepareCodexAiVaultSessionResume } from './codex-ai-vault-session-resume'
 import * as legacyResume from './codex-legacy-session-resume'
 import { moveCodexThreadIntoAccountHome } from './codex-thread-account-move'
 
@@ -40,6 +56,92 @@ describe('moving a compressed Codex thread into another account home', () => {
 
   const move = () =>
     moveCodexThreadIntoAccountHome({ threadId: thread, fromHome: from, toHome: to })
+
+  it('prevents an older sharing preference from publishing private chats after upgrade', () => {
+    const existing = { codexShareHistoryAcrossAccounts: true }
+    expect(isolatesCodexHistory(existing, false)).toBe(true)
+    expect(isolatesCodexHistory(existing, true)).toBe(true)
+    expect(isCodexHistorySharedAcrossAccounts(existing)).toBe(false)
+    const workers = { ...existing, codexHistoryIsolation: 'workers' as const }
+    expect(isolatesCodexHistory(workers, false)).toBe(false)
+    expect(isolatesCodexHistory(workers, true)).toBe(true)
+    expect(isCodexHistorySharedAcrossAccounts(workers)).toBe(false)
+    expect(isCodexHistorySharedAcrossAccounts({ ...existing, codexHistoryIsolation: 'off' })).toBe(
+      true
+    )
+  })
+
+  it('keeps later turns out of the original history when moving a private chat', async () => {
+    await rollout(from, 'original', plain)
+    await moveCodexThreadIntoAccountHome({
+      threadId: thread,
+      fromHome: from,
+      toHome: to,
+      privateCopy: true
+    })
+    await appendFile(at(to, plain), ' private')
+    expect(await readFile(at(from, plain), 'utf8')).toBe('original')
+    expect(await readFile(at(to, plain), 'utf8')).toBe('original private')
+  })
+
+  it('resumes a verified personal conversation from History twice without publishing later turns', async () => {
+    const personal = join(root, 'home', '.codex')
+    const managed = join(root, 'codex-accounts', 'account', 'home')
+    await mkdir(managed, { recursive: true })
+    await rollout(personal, 'original', plain)
+    const resume = () =>
+      prepareCodexAiVaultSessionResume(
+        {
+          agent: 'codex',
+          executionHostId: 'local',
+          sessionId: thread,
+          filePath: at(personal, plain),
+          codexHome: personal
+        },
+        {
+          settings: {},
+          runtimeHome: {
+            isHostSystemDefaultRealHomeSelected: () => false,
+            getHostCodexHomePathsForSessionDiscovery: () => [managed],
+            resolveSelectedHostAccountCodexHomePathForResume: () => managed
+          },
+          systemCodexHomePath: personal,
+          preparePinnedLaunchHome: async () => {}
+        }
+      )
+    await expect(resume()).resolves.toEqual({
+      useRealCodexHome: false,
+      substituteCodexHome: managed
+    })
+    await appendFile(at(managed, plain), ' private')
+    await resume()
+    expect(await readFile(at(personal, plain), 'utf8')).toBe('original')
+    expect(await readFile(at(managed, plain), 'utf8')).toBe('original private')
+  })
+
+  it('separates a previously linked rollout before the next turn', async () => {
+    await rollout(from, 'history', plain)
+    await mkdir(dirname(at(to, plain)), { recursive: true })
+    await link(at(from, plain), at(to, plain))
+    await detachLinkedCodexRollout(to, thread)
+    await appendFile(at(to, plain), ' private')
+    expect(await readFile(at(from, plain), 'utf8')).toBe('history')
+    expect(await readFile(at(to, plain), 'utf8')).toBe('history private')
+  })
+
+  it('refuses a fallback to the personal home or a shared SQLite index', async () => {
+    const managed = join(root, 'codex-accounts', 'account', 'home')
+    await mkdir(managed, { recursive: true })
+    await expect(requirePrivateCodexHome(null)).rejects.toThrow('managed Codex account')
+    await expect(requirePrivateCodexHome(join(root, '.codex'))).rejects.toThrow(
+      'managed Codex account'
+    )
+    await expect(
+      requirePrivateCodexHome(managed, { CODEX_SQLITE_HOME: managed })
+    ).resolves.toBeUndefined()
+    await writeFile(join(managed, 'config.toml'), 'sqlite_home = "/personal"')
+    await expect(requirePrivateCodexHome(managed)).rejects.toThrow('sqlite_home')
+  })
 
   it('brings the compressed rollout along', async () => {
     await rollout(from, 'source')

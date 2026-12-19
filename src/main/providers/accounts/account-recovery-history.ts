@@ -40,7 +40,7 @@ export async function collectRecoveryHistorySubjects(
   transcript: RecoveryTranscriptReader,
   launchEnv: NodeJS.ProcessEnv,
   assertCurrent: () => void,
-  codexSettings?: Pick<GlobalSettings, 'codexShareHistoryAcrossAccounts'>
+  codexSettings?: Pick<GlobalSettings, 'codexShareHistoryAcrossAccounts' | 'codexHistoryIsolation'>
 ): Promise<RecoveryHistorySubject[] | null> {
   if (
     codexSettings &&

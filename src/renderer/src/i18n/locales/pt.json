@@ -2639,6 +2639,15 @@
       "permissionOverrideMore_many": "e mais {{count}}",
       "permissionOverridesUse": "Usar {{mode}}",
       "approveForMe": "aprovar por mim",
+      "codexIsolation": {
+        "title": "Isolar histórico do Codex",
+        "all": "Todas as conversas",
+        "workers": "Apenas workers",
+        "off": "Desativado",
+        "allHelp": "Use uma conta gerenciada pelo Orca neste computador. Novas conversas e tarefas dos workers ficam no Orca. O histórico já compartilhado continua visível.",
+        "workersHelp": "Workers exigem uma conta gerenciada. As demais conversas usam a conta selecionada. O compartilhamento entre contas fica desativado.",
+        "offHelp": "As conversas usam o histórico da conta selecionada. A opção padrão do sistema grava no seu histórico pessoal do Codex."
+      },
       "codexHistorySharing": {
         "title": "Compartilhar o histórico do Codex entre contas",
         "description": "Permite que cada conta do Codex, e o seu próprio ~/.codex, retome conversas iniciadas nas outras. Desative para manter o histórico de cada conta separado. Desativar não remove nada que já tenha sido compartilhado.",

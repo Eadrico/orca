@@ -1,3 +1,4 @@
+import { isCodexHistorySharedAcrossAccounts } from '../../../../shared/settings/codex-history-isolation'
 import { adoptMaterializedRuntimePtySpawn } from './spawn-early'
 import { createRuntimePtySpawnState } from './spawn-state'
 import { getProviderForPty, hasPtyProviderForInspection, localProvider } from '../provider/registry'
@@ -71,7 +72,7 @@ export function installPtyRuntimeController(deps: PtyRuntimeControllerDeps): voi
       return ownerKey ? claimRuntimePaneCreate(ownerKey) : () => {}
     },
     prepareCodexAccountRestart: async (args) => {
-      const isSharing = () => deps.getSettings?.()?.codexShareHistoryAcrossAccounts !== false
+      const isSharing = () => isCodexHistorySharedAcrossAccounts(deps.getSettings?.() ?? {})
       const prepared = await prepareWindowsCodexAccountRestart({
         ...args,
         shareHistoryAcrossAccounts: isSharing(),

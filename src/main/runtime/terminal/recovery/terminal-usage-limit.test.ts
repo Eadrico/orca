@@ -690,6 +690,7 @@ describe('TerminalUsageLimit', () => {
       store: () => ({
         getSettings: () => ({
           activeCodexManagedAccountId: hostAccount,
+          codexHistoryIsolation: 'off' as const,
           codexShareHistoryAcrossAccounts: shareHistory
         })
       }),

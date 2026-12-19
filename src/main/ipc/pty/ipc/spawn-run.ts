@@ -1,3 +1,4 @@
+import { isCodexHistorySharedAcrossAccounts } from '../../../../shared/settings/codex-history-isolation'
 import { AGENT_LAUNCH_PANE_REFUSED_CODE } from '../../../../shared/agent-launch/contracts/agent-launch-pane-verdict'
 import { requireAcceptedSpawn } from '../spawn/spawn-outcome'
 import { runPtySpawn, normalizePtySpawnSessionId } from '../spawn/spawn-operation'
@@ -51,7 +52,7 @@ async function replacePty(
     resumeProviderSession: args.resumeProviderSession,
     command: args.command,
     launchEnv: args.env,
-    shareHistoryAcrossAccounts: deps.getSettings?.()?.codexShareHistoryAcrossAccounts !== false,
+    shareHistoryAcrossAccounts: isCodexHistorySharedAcrossAccounts(deps.getSettings?.() ?? {}),
     prepareCodexResumeHome: deps.prepareCodexResumeHome,
     stop,
     hasStopResult: () => Boolean(ctx.replacedPaneOwner)

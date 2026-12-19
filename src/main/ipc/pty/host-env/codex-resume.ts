@@ -34,6 +34,7 @@ export type PrepareCodexResumeHomeArgs = {
   providerSession?: AgentProviderSessionMetadata
   target: CodexAccountSelectionTarget
   launchEnv?: NodeJS.ProcessEnv
+  worker?: boolean
   useSelectedAccount?: boolean
   accountRestart?: Parameters<PrepareCodexSessionResume>[0]['accountRestart']
 }
@@ -55,6 +56,7 @@ export function prepareCodexResumeHome(
       providerSession,
       target: args.target,
       launchEnv: args.launchEnv,
+      worker: args.worker,
       accountRestart: args.accountRestart,
       ...(args.useSelectedAccount ? { useSelectedAccount: true } : {})
     })

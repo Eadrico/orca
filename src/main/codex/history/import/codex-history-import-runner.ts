@@ -25,7 +25,7 @@ const IMPORT_LEDGER_PATH = (): string =>
 
 export type CodexHistoryImportSettings = Pick<
   GlobalSettings,
-  'codexSessionSourceHome' | 'codexShareHistoryAcrossAccounts'
+  'codexSessionSourceHome' | 'codexShareHistoryAcrossAccounts' | 'codexHistoryIsolation'
 >
 
 // The folder to import from, or null while there is none or history isn't shared.

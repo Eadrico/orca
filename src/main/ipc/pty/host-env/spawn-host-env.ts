@@ -1,3 +1,8 @@
+import { isolatesCodexHistory } from '../../../../shared/settings/codex-history-isolation'
+import {
+  requirePrivateCodexHome,
+  detachLinkedCodexRollout
+} from '../../../codex/history/codex-private-history'
 import { getClaudeAgentViewService } from '../../../claude/agent-view/agent-view-service'
 import type { AgentProviderSessionMetadata } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
@@ -70,6 +75,7 @@ export type PtySpawnHostEnv = {
 }
 
 type PtySpawnHostEnvArgs = {
+  worker?: boolean
   launchAgent: TuiAgent | undefined
   command: string | undefined
   resumeProviderSession: AgentProviderSessionMetadata | undefined
@@ -125,6 +131,7 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
     ? null
     : deps.prepareCodexResumeHome({
         launchAgent: args.launchAgent,
+        worker: args.worker,
         providerSession: args.resumeProviderSession,
         target,
         // Client-supplied CODEX_HOME can bypass host resume preparation.
@@ -173,6 +180,18 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
         )
     })
     selectedCodexHomePath = resolution instanceof Promise ? await resolution : resolution
+  }
+  const settings = deps.getSettings?.()
+  if (
+    !args.preAdopted &&
+    launchesCodex &&
+    settings &&
+    isolatesCodexHistory(settings, args.worker === true)
+  ) {
+    await requirePrivateCodexHome(selectedCodexHomePath, baseEnv)
+    if (selectedCodexHomePath && codexResumeHome && args.resumeProviderSession) {
+      await detachLinkedCodexRollout(selectedCodexHomePath, args.resumeProviderSession.id)
+    }
   }
   // Its pending check reads the home's state DB, which starts a stopped distro's UNC home (E9).
   if (

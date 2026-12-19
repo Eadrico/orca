@@ -12,6 +12,7 @@ export async function assemblePtyIpcSpawnCodexEnv(ctx: PtyIpcSpawnState): Promis
     shellOverride: ctx.effectiveShellOverride
   })
   const hostEnv = await resolvePtySpawnHostEnv({
+    worker: args.telemetry?.launch_source === 'orchestration',
     launchAgent: args.launchAgent,
     command: args.command,
     resumeProviderSession: args.resumeProviderSession,

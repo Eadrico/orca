@@ -1,3 +1,7 @@
+import {
+  requirePrivateCodexHome,
+  detachLinkedCodexRollout
+} from '../../history/codex-private-history'
 import { deliverHostMcpServers } from '../../../mcp-servers/session-host-mcp-delivery'
 import { codexPooledRunOf } from '../../app-server/shared-servers/codex-shared-server-kept-runs'
 import { pinProviderRelayFront } from '../../../provider-relay/provider-relay-front-pins'
@@ -64,6 +68,7 @@ export type CodexStructuredLaunchPartDeps = {
   }) => Promise<StructuredAgentCommand> | StructuredAgentCommand
   /** Threads share pooled app-servers, which the terminal daemon doesn't run. */
   sharedServers?: () => boolean
+  isolateHistory?: (sessionId: string) => boolean
 }
 
 export type CodexStructuredInvocationDeps = Pick<
@@ -164,6 +169,10 @@ export function codexStructuredLaunchPart(
     const accountHome = selectedHome
       ? requireLegacyAgentSessionAccountHome(selectedHome)
       : recordHome
+    const privateCopy = deps.isolateHistory?.(record.sessionId) === true
+    if (privateCopy) {
+      await requirePrivateCodexHome(accountHome.path, environment)
+    }
     if (
       resumeThreadId &&
       selectedHome &&
@@ -172,8 +181,12 @@ export function codexStructuredLaunchPart(
       await moveCodexThreadIntoAccountHome({
         threadId: resumeThreadId,
         fromHome: recordHome.path,
+        privateCopy,
         toHome: accountHome.path
       })
+    }
+    if (resumeThreadId && privateCopy) {
+      await detachLinkedCodexRollout(accountHome.path, resumeThreadId)
     }
     const linkedSkills = await basis.linkedSkills()
     const developerInstructions = await basis.instructions(

@@ -30,7 +30,7 @@ const { storeState, toastError, requestTerminalPaneRecovery } = vi.hoisted(() =>
         nextAccountId?: string | null
       }
     >
-    settings?: { codexShareHistoryAcrossAccounts?: boolean }
+    settings?: { codexHistoryIsolation?: 'off'; codexShareHistoryAcrossAccounts?: boolean }
     markCodexRestartNotices: ReturnType<typeof vi.fn>
     reopenCodexRestartPrompt: ReturnType<typeof vi.fn>
     dismissCodexRestartNotices: ReturnType<typeof vi.fn>
@@ -47,7 +47,7 @@ const { storeState, toastError, requestTerminalPaneRecovery } = vi.hoisted(() =>
     tabsByWorktree: {},
     terminalLayoutsByTabId: {},
     codexRestartNoticeByPtyId: {},
-    settings: { codexShareHistoryAcrossAccounts: true },
+    settings: { codexHistoryIsolation: 'off', codexShareHistoryAcrossAccounts: true },
     markCodexRestartNotices: vi.fn(
       (
         notices: {

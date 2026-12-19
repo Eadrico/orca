@@ -1,3 +1,4 @@
+import { isCodexHistorySharedAcrossAccounts } from '../../../../../shared/settings/codex-history-isolation'
 import { useAppStore } from '@/store/index'
 import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 import { collectLeafIds } from '../../../../../shared/workspace-layout/terminal-topology/terminal-pane-layout-tree'
@@ -87,7 +88,7 @@ export async function notifyWindowsCodexRestartKeptOldAccount(
     agent !== 'codex' ||
     getRendererAppPlatform() !== 'win32' ||
     isForeignMachineCodexPtyId(ptyId) ||
-    useAppStore.getState().settings?.codexShareHistoryAcrossAccounts === false ||
+    !isCodexHistorySharedAcrossAccounts(useAppStore.getState().settings ?? {}) ||
     !(await restoreStaleCodexRestartNotice(ptyId))
   ) {
     return false

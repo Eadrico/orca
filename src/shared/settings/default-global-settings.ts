@@ -201,6 +201,8 @@ export function buildDefaultSettings(args: {
     promptCacheTimerEnabled: false,
     promptCacheTtlMs: 300_000,
     codexManagedAccounts: [],
+    codexHistoryIsolation: 'all',
+    codexShareHistoryAcrossAccounts: false,
     activeCodexManagedAccountId: null,
     activeCodexManagedAccountIdsByRuntime: { host: null, wsl: {} },
     claudeManagedAccounts: [],

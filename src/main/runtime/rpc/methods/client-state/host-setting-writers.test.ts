@@ -40,6 +40,7 @@ afterEach(async () => {
 
 const before = {
   terminalScopeHistoryByWorktree: true,
+  codexHistoryIsolation: 'all',
   artifactSharingEnabled: false,
   agentSkillSharingEnabled: false,
   nestedWorkerMaxDepth: 4,
@@ -48,6 +49,7 @@ const before = {
 }
 const after = {
   terminalScopeHistoryByWorktree: false,
+  codexHistoryIsolation: 'off',
   artifactSharingEnabled: true,
   agentSkillSharingEnabled: true,
   nestedWorkerMaxDepth: 9,

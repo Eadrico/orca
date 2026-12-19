@@ -1,3 +1,10 @@
+import {
+  isolatesCodexHistory,
+  type CodexHistorySettings
+} from '../../../../shared/settings/codex-history-isolation'
+import { requirePrivateCodexHome, detachLinkedCodexRollout } from '../codex-private-history'
+import { parseCodexRolloutThreadId } from '../rollouts/codex-rollout-thread-id'
+import { moveCodexThreadIntoAccountHome } from './codex-thread-account-move'
 import type {
   AiVaultPrepareSessionResumeArgs,
   AiVaultPrepareSessionResumeResult
@@ -21,6 +28,7 @@ type CodexAiVaultRuntimeHome = Pick<
 >
 
 type CodexAiVaultResumeOptions = {
+  settings: CodexHistorySettings
   runtimeHome: CodexAiVaultRuntimeHome | null
   systemCodexHomePath: string | undefined
   /** Readies a home a pane will pin as CODEX_HOME instead of the selected account's. */
@@ -50,6 +58,42 @@ export async function prepareCodexAiVaultSessionResume(
   args: AiVaultPrepareSessionResumeArgs,
   options: CodexAiVaultResumeOptions
 ): Promise<AiVaultPrepareSessionResumeResult> {
+  // The legacy migration can write to the personal home before the pane even starts.
+  if (
+    args.agent === 'codex' &&
+    args.executionHostId === LOCAL_EXECUTION_HOST_ID &&
+    isolatesCodexHistory(options.settings, false)
+  ) {
+    const runtime = options.runtimeHome
+    const selected = runtime?.resolveSelectedHostAccountCodexHomePathForResume() ?? null
+    await requirePrivateCodexHome(selected)
+    const thread = parseCodexRolloutThreadId(args.filePath)
+    const source =
+      runtime &&
+      (await resolveTrustedCodexSessionResumeHome({
+        transcriptPath: args.filePath,
+        trustedCodexHomes: trustedCodexResumeHomes(runtime, getSystemCodexHomePath())
+      }))
+    if (
+      !selected ||
+      !source ||
+      !thread ||
+      (args.sessionId && args.sessionId.toLowerCase() !== thread.threadId)
+    ) {
+      throw new Error('The Codex conversation could not be verified for a private resume.')
+    }
+    if (normalizeRuntimePathForComparison(source) !== normalizeRuntimePathForComparison(selected)) {
+      await moveCodexThreadIntoAccountHome({
+        threadId: thread.threadId,
+        fromHome: source,
+        toHome: selected,
+        privateCopy: true
+      })
+    }
+    await detachLinkedCodexRollout(selected, thread.threadId)
+    await options.preparePinnedLaunchHome(selected)
+    return { useRealCodexHome: false, substituteCodexHome: selected }
+  }
   const result = await prepareLegacySharedCodexSessionResume(args, {
     isHostSystemDefaultRealHomeSelected: () =>
       options.runtimeHome?.isHostSystemDefaultRealHomeSelected() === true,

@@ -103,6 +103,7 @@ async function installMainWindowCoreServices(
         ])
         return prepareCodexAiVaultSessionResume(args, {
           runtimeHome: codexRuntimeHome,
+          settings: store.getSettings(),
           systemCodexHomePath: resolveHostCodexSessionSourceHome(store.getSettings()),
           preparePinnedLaunchHome: (home) => prepareCodexPinnedLaunchHome(home)
         })

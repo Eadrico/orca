@@ -1,3 +1,6 @@
+import { isolatesCodexHistory } from '../../../../shared/settings/codex-history-isolation'
+import { requirePrivateCodexHome } from '../codex-private-history'
+import { moveCodexThreadIntoAccountHome } from './codex-thread-account-move'
 import { trustedCodexResumeHomes } from './codex-session-resume-home'
 import { prepareCodexSessionResume } from './codex-session-resume-preparation'
 import {
@@ -96,9 +99,11 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
 
   const prepareCodexSessionResumeForLaunch: PrepareCodexSessionResume = async (args) => {
     const runtimeHome = deps.getRuntimeHome()
-    if (args.target.runtime === 'wsl' || !runtimeHome || !deps.getSettings()) {
+    const settings = deps.getSettings()
+    if (args.target.runtime === 'wsl' || !runtimeHome || !settings) {
       return null
     }
+    const privateCopy = isolatesCodexHistory(settings, args.worker === true)
     const systemHomePath = getSystemCodexHomePath()
     const trustedHomes = trustedCodexResumeHomes(runtimeHome, systemHomePath)
     // Refuse unreadable selections before provenance matching can choose another account.
@@ -117,6 +122,9 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
       systemCodexHomePath: systemHomePath,
       sharedRuntimeCodexHomePath: getOrcaManagedCodexHomePath(),
       resolveVerifiedResumeHome: async (sessionSource) => {
+        if (privateCopy) {
+          await requirePrivateCodexHome(selectedAccountCodexHome, args.launchEnv)
+        }
         if (args.accountRestart) {
           const { ptyId, homeRoute, stop } = args.accountRestart
           const rollout = parseCodexRolloutThreadId(sessionSource.transcriptPath)
@@ -163,6 +171,21 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
             await prepareCodexPinnedLaunchHome(oldHome, systemHomePath)
             return oldHome
           }
+        }
+        if (privateCopy) {
+          if (
+            normalizeRuntimePathForComparison(sessionSource.homePath) !==
+            normalizeRuntimePathForComparison(targetHome)
+          ) {
+            await moveCodexThreadIntoAccountHome({
+              threadId: args.providerSession.id,
+              fromHome: sessionSource.homePath,
+              toHome: targetHome,
+              privateCopy
+            })
+          }
+          await prepareCodexPinnedLaunchHome(targetHome, systemHomePath)
+          return targetHome
         }
         let migrated = { useRealCodexHome: false }
         try {

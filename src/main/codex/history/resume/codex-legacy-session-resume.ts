@@ -141,6 +141,7 @@ export async function prepareCodexAccountRestartResume(args: {
   transcriptPath: string
   targetHome: string
   systemCodexHomePath: string
+  privateCopy?: boolean
 }): Promise<string> {
   if (sameRuntimePath(args.sourceHome, args.targetHome)) {
     return args.targetHome
@@ -165,7 +166,12 @@ export async function prepareCodexAccountRestartResume(args: {
   ) {
     await swapLegacySessionCopyBeforeCodex({ managedHome: legacyCodexHomePath, relativePath })
   }
-  await materializeLegacyRollout(args.transcriptPath, targetPath, paths.auditLogPath)
+  await materializeLegacyRollout(
+    args.transcriptPath,
+    targetPath,
+    paths.auditLogPath,
+    args.privateCopy
+  )
   return args.targetHome
 }
 
@@ -215,7 +221,8 @@ async function resolveSelectedAccountCodexHomeForResume(
 async function materializeLegacyRollout(
   sourcePath: string,
   targetPath: string,
-  auditLogPath: string
+  auditLogPath: string,
+  privateCopy = false
 ): Promise<void> {
   const sourceStat = await lstat(sourcePath)
   if (!sourceStat.isFile() || sourceStat.isSymbolicLink()) {
@@ -223,8 +230,9 @@ async function materializeLegacyRollout(
   }
   // A cleanup deleting every name of this rollout would miss one installed meanwhile.
   if (
-    (await linkCodexRolloutUnlessHeld(sourcePath, () => installRollout(sourcePath, targetPath))) ===
-    'held'
+    (await linkCodexRolloutUnlessHeld(sourcePath, () =>
+      installRollout(sourcePath, targetPath, privateCopy)
+    )) === 'held'
   ) {
     throw new Error('This rollout is being deleted with its workspace.')
   }
@@ -249,8 +257,18 @@ async function materializeLegacyRollout(
   )
 }
 
-async function installRollout(sourcePath: string, targetPath: string): Promise<void> {
+async function installRollout(
+  sourcePath: string,
+  targetPath: string,
+  privateCopy: boolean
+): Promise<void> {
   await mkdir(dirname(targetPath), { recursive: true })
+  if (privateCopy) {
+    if ((await copyCodexRolloutWithoutOverwrite(sourcePath, targetPath)) === 'existing') {
+      await assertMatchingExistingTarget(sourcePath, targetPath)
+    }
+    return
+  }
   try {
     await link(sourcePath, targetPath)
   } catch (linkError) {

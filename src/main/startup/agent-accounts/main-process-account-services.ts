@@ -53,7 +53,7 @@ export async function initializeMainProcessAccountServices(
   core.codexRuntimeHome = services.codexRuntimeHome
   // Saving the field rewrites it even unchanged; only a new host folder or sharing switch counts.
   const importSetting = (): string =>
-    `${store.getSettings().codexSessionSourceHome?.host ?? ''}\0${store.getSettings().codexShareHistoryAcrossAccounts}`
+    `${store.getSettings().codexSessionSourceHome?.host ?? ''}\0${store.getSettings().codexShareHistoryAcrossAccounts}\0${store.getSettings().codexHistoryIsolation}`
   let lastImportSetting = importSetting()
   store.onSettingsChanged(() => {
     const next = importSetting()
