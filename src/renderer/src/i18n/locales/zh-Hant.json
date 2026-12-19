@@ -1329,7 +1329,9 @@
         "softer": "更柔和",
         "sharper": "更清晰",
         "terminalControlledHint": "由終端機介面設定。",
-        "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。"
+        "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。",
+        "briefActivity": "減少干擾",
+        "briefActivityDescription": "代理程式工作時只顯示一行簡短狀態。問題和核准請求仍會顯示。"
       },
       "editorTheme": {
         "light": "淺色編輯器主題",
@@ -35831,5 +35833,19 @@
   "forms": {
     "required": "此欄位為必填。",
     "port": "請輸入 1 到 65535 之間的連接埠號碼。"
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "正在執行步驟…",
+      "review": "正在檢查結果…",
+      "plan": "正在更新計畫…",
+      "reply": "正在準備回覆…",
+      "search": "正在搜尋網頁…",
+      "edit": "正在編輯檔案…",
+      "coordinate": "正在詢問其他代理程式…",
+      "think": "正在思考請求…",
+      "read": "正在讀取檔案…",
+      "find": "正在搜尋檔案…"
+    }
   }
 }

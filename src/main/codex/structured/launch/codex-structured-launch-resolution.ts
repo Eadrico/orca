@@ -1,6 +1,10 @@
 import { sharedCodexServerPool } from '../../app-server/shared-servers/codex-shared-server-pool'
 import { waitForConfirmedCodexThreadUnload } from '../../app-server/codex-thread-closings'
 import { KeptProviderRelayUnreachableError } from '../../../provider-relay/app-provider-relays'
+import {
+  requirePrivateCodexHome,
+  detachLinkedCodexRollout
+} from '../../history/codex-private-history'
 import { deliverHostMcpServers } from '../../../mcp-servers/session-host-mcp-delivery'
 import { pooledRelayRunOf as codexPooledRunOf } from '../../../provider-relay/provider-relay-pooled-runs'
 import { pinProviderRelayFront } from '../../../provider-relay/provider-relay-front-pins'
@@ -76,6 +80,7 @@ export type CodexStructuredLaunchPartDeps = {
   sharedServers?: () => boolean
   /** This host's opt-in to Codex async compaction, read at each thread start/resume. */
   backgroundCompaction?: () => boolean
+  isolateHistory?: (sessionId: string) => boolean
 }
 
 export type CodexStructuredInvocationDeps = Pick<
@@ -185,6 +190,10 @@ export function codexStructuredLaunchPart(
     const accountHome = selectedHome
       ? requireLegacyAgentSessionAccountHome(selectedHome)
       : recordHome
+    const privateCopy = deps.isolateHistory?.(record.sessionId) === true
+    if (privateCopy) {
+      await requirePrivateCodexHome(accountHome.path, environment)
+    }
     const codexHome = accountHome.path || environment?.CODEX_HOME || getSystemCodexHomePath()
     const launchAccount = verifyCodexLaunchAccountBinding(preparedAccount, codexHome)
     const placed = codexPooledRunOf(record.sessionId)
@@ -217,8 +226,12 @@ export function codexStructuredLaunchPart(
       await moveCodexThreadIntoAccountHome({
         threadId: resumeThreadId,
         fromHome: recordHome.path,
+        privateCopy,
         toHome: accountHome.path
       })
+    }
+    if (!kept && !basis.start?.passive && resumeThreadId && privateCopy) {
+      await detachLinkedCodexRollout(accountHome.path, resumeThreadId)
     }
     const linkedSkills = await basis.linkedSkills()
     const developerInstructions = await basis.instructions(

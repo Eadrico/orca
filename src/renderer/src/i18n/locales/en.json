@@ -1315,7 +1315,9 @@
         "softer": "Softer",
         "sharper": "Sharper",
         "terminalControlledHint": "Set by terminal interface.",
-        "terminalControlledTooltip": "Turn off Match terminal interface to customize this."
+        "terminalControlledTooltip": "Turn off Match terminal interface to customize this.",
+        "briefActivity": "Fewer distractions",
+        "briefActivityDescription": "Show one short status while the agent works. Questions and approvals still appear."
       },
       "editorTheme": {
         "light": "Light editor theme",
@@ -1733,6 +1735,15 @@
       "reasoningEffort": "Reasoning effort",
       "search": {
         "duration": "duration"
+      },
+      "codexIsolation": {
+        "title": "Isolate Codex history",
+        "all": "All conversations",
+        "workers": "Workers only",
+        "off": "Off",
+        "allHelp": "Chats and workers stay in Orca. Select a managed Codex account on this host to start them. Previously shared conversations stay visible.",
+        "workersHelp": "Workers require a managed account. Other chats follow the selected account. Cross-account sharing stays off.",
+        "offHelp": "Conversations use the selected account’s history. System default saves them in your personal Codex history."
       }
     },
     "followSymlinkedDirectoriesKeywords": {
@@ -2648,6 +2659,10 @@
           "label": "Large chat history",
           "description": "Suggest deleting chats with their workspace when history takes up too much space."
         }
+      },
+      "cleanInbox": {
+        "label": "Fewer distractions",
+        "description": "Show Bot Inbox alerts in Portuguese without the plugin ID or task number."
       }
     },
     "automaticUpdates": {
@@ -29045,7 +29060,8 @@
       "deadline": "Restart by {{deadline}}. Orca saves your sessions before restarting.",
       "download": "Open downloads"
     },
-    "remoteUpdateBusy": "This server is already updating. Check again once it finishes."
+    "remoteUpdateBusy": "This server is already updating. Check again once it finishes.",
+    "personalReleaseNotes": "Get notified about official releases and review their notes."
   },
   "jira": {
     "connect": {
@@ -35846,5 +35862,19 @@
   "forms": {
     "required": "This field is required.",
     "port": "Enter a port from 1 to 65535."
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Working on a step…",
+      "review": "Reviewing the results…",
+      "plan": "Updating the plan…",
+      "reply": "Preparing a reply…",
+      "search": "Searching the web…",
+      "edit": "Editing files…",
+      "coordinate": "Checking with another agent…",
+      "think": "Thinking it through…",
+      "read": "Reading files…",
+      "find": "Searching files…"
+    }
   }
 }

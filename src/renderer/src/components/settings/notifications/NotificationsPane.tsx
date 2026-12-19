@@ -10,6 +10,7 @@ import {
   MacNotificationPermissionCard,
   useMacNotificationPermissionState
 } from '@/components/notifications/mac-notification-permission-card'
+import { usePluginDeclaredSettings } from '../../plugins/state/use-plugin-declared-settings'
 import { NotificationSettingToggle } from './NotificationSettingToggle'
 import { NotificationHostToggles } from './NotificationHostToggles'
 import { NotificationSoundSection } from './NotificationSoundSection'
@@ -36,6 +37,38 @@ function resolveNotificationVolumeDraftState(
   return state.sourceVolume === sourceVolume
     ? state
     : createNotificationVolumeDraftState(sourceVolume)
+}
+
+function BotInboxNotificationToggle(): React.JSX.Element | null {
+  const t = useTranslate()
+  const { snapshot, errors, write } = usePluginDeclaredSettings('local.bot-inbox', '')
+  if (
+    !snapshot?.settings.some(
+      (setting) => setting.key === 'cleanNotifications' && setting.type === 'boolean'
+    )
+  ) {
+    return null
+  }
+  const clean = snapshot.values.cleanNotifications === true
+  return (
+    <>
+      <NotificationSettingToggle
+        icon={<EyeOff className="size-4" />}
+        label={t('settings.notifications.cleanInbox.label', 'Fewer distractions')}
+        description={t(
+          'settings.notifications.cleanInbox.description',
+          'Show Bot Inbox alerts in Portuguese without the plugin ID or task number.'
+        )}
+        checked={clean}
+        onToggle={() => write('cleanNotifications', !clean)}
+      />
+      {errors.cleanNotifications && (
+        <p role="alert" className="text-xs text-destructive">
+          {errors.cleanNotifications}
+        </p>
+      )}
+    </>
+  )
 }
 
 type NotificationsPaneProps = {
@@ -168,6 +201,8 @@ export function NotificationsPane({
             })
           }
         />
+
+        <BotInboxNotificationToggle />
 
         <NotificationSettingToggle
           icon={<Siren className="size-4" />}

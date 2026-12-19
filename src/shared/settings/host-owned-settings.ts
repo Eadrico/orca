@@ -8,10 +8,7 @@ import {
   mergeAutomaticAccountSwitchHandledCuts
 } from './automatic-switch-walk-cuts'
 export * from './automatic-switch-walk-cuts'
-import {
-  ProviderAccountOrderSchema,
-  ProviderAccountOrderUpdateSchema
-} from './provider-account-order-schema'
+import * as order from './provider-account-order-schema'
 import { PausedAccountsSchema } from './paused-accounts'
 import { DEFAULT_NATIVE_CHAT_IDLE_STOP_MINUTES } from '../native-chat/settings/native-chat-idle-stop'
 import { NESTED_WORKER_MAX_DEPTH_DEFAULT } from '../orchestration/workers/nested-worker-depth'
@@ -143,7 +140,8 @@ const HostOwnedSettingsSchema = z.object({
   refreshLocalBaseRefOnWorktreeCreate: z.boolean(),
   localBaseRefSuggestionDismissed: z.boolean(),
   codexShareHistoryAcrossAccounts: z.boolean(),
-  providerAccountOrder: ProviderAccountOrderSchema,
+  codexHistoryIsolation: z.enum(['all', 'workers', 'off']),
+  providerAccountOrder: order.ProviderAccountOrderSchema,
   automaticAccountSwitching: z.boolean(),
   pausedAccounts: PausedAccountsSchema,
   deleteChatHistoryWithWorkspace: z.boolean(),
@@ -189,7 +187,8 @@ const HOST_OWNED_SETTING_FALLBACKS: HostOwnedSettings = {
   nestWorkspaces: true,
   refreshLocalBaseRefOnWorktreeCreate: false,
   localBaseRefSuggestionDismissed: false,
-  codexShareHistoryAcrossAccounts: true,
+  codexShareHistoryAcrossAccounts: false,
+  codexHistoryIsolation: 'all',
   providerAccountOrder: {},
   automaticAccountSwitching: false,
   pausedAccounts: {},
@@ -239,6 +238,7 @@ export type ReportedHostOwnedSettings = Omit<HostOwnedSettings, WithholdableHost
 export const PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS: readonly HostOwnedSettingKey[] = [
   // Sharing shell history can expose commands from other workspaces.
   'terminalScopeHistoryByWorktree',
+  'codexHistoryIsolation',
   'artifactSharingEnabled',
   'agentSkillSharingEnabled',
   'nestedWorkerMaxDepth',
@@ -297,7 +297,7 @@ export const HOST_OWNED_SETTING_UPDATE_SHAPE = {
     z.union([z.boolean(), z.null().transform(() => false)]).optional()
   ),
   experimentalAccountSwitching: lazyZodSchema(() => z.literal(false).optional()),
-  providerAccountOrder: lazyZodSchema(() => ProviderAccountOrderUpdateSchema.optional()),
+  providerAccountOrder: lazyZodSchema(() => order.ProviderAccountOrderUpdateSchema.optional()),
   pausedAccounts: lazyZodSchema(() => PausedAccountsSchema.strict().optional())
 }
 

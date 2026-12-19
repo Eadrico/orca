@@ -1329,7 +1329,9 @@
         "sharper": "Schärfer",
         "terminalControlledHint": "Durch die Terminal-Oberfläche festgelegt.",
         "terminalControlledTooltip": "Deaktiviere „An Terminal-Oberfläche anpassen“, um dies zu ändern.",
-        "resetKeyword": "zurücksetzen"
+        "resetKeyword": "zurücksetzen",
+        "briefActivity": "Weniger Ablenkungen",
+        "briefActivityDescription": "Zeigt einen kurzen Status, während der Agent arbeitet. Fragen und Genehmigungsanfragen bleiben sichtbar."
       },
       "editorTheme": {
         "light": "Helles Editor-Design",
@@ -35828,5 +35830,19 @@
   "forms": {
     "required": "Dieses Feld ist erforderlich.",
     "port": "Gib einen Port zwischen 1 und 65535 ein."
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Arbeitsschritt läuft…",
+      "review": "Ergebnisse werden geprüft…",
+      "plan": "Plan wird aktualisiert…",
+      "reply": "Antwort wird vorbereitet…",
+      "search": "Web wird durchsucht…",
+      "edit": "Dateien werden bearbeitet…",
+      "coordinate": "Rücksprache mit einem anderen Agenten…",
+      "think": "Anfrage wird durchdacht…",
+      "read": "Dateien werden gelesen…",
+      "find": "Dateien werden durchsucht…"
+    }
   }
 }

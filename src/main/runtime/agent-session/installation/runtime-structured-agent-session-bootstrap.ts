@@ -1,3 +1,5 @@
+import { isolatesCodexHistory } from '../../../../shared/settings/codex-history-isolation'
+import { structuredWorkerIdentities } from '../../orchestration/terminal-authority/structured-sessions/structured-worker-identity'
 import { bindWorkerRuntime } from '../../orchestration/workers/launch/worker-runtime'
 import { crewChatStatusChange } from '../../orchestration/crew/crew-changes'
 import { resolveHostStructuredAgentLaunchEnvironment } from '../launch/structured-agent-launch-support'
@@ -191,6 +193,13 @@ export async function ensureRuntimeStructuredAgentSessionHost(
         context.prepareStructuredAgentLaunchAccountHome(record, launchDirectory),
       prepareSelectedCodexHomeForChat: () => context.prepareSelectedCodexHomeForChat(),
       codexSystemDefaultHomeSelected: () => context.codexSystemDefaultHomeSelected(),
+      isolateCodexHistory: (sessionId) => {
+        const settings = context.requireStore().getSettings()
+        const worker =
+          settings.codexHistoryIsolation === 'workers' &&
+          Boolean(structuredWorkerIdentities.getBySessionId(workerDockSourceOfSession(sessionId)))
+        return isolatesCodexHistory(settings, worker)
+      },
       onRequestFailure: (failure) => context.onStructuredRequestFailureForErrorMail(failure),
       onIdleProviderDeath: (death) => context.onStructuredIdleProviderDeathForMail(death),
       onUserClosedProvider: (closed) => context.onStructuredUserClosedProviderForMail(closed),

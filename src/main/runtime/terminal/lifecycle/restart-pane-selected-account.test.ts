@@ -109,6 +109,7 @@ async function runningCodexPane(
   const { homeA, homeB, rolloutPathA } = await codexAccountHomes(repoPath)
   const settings: GlobalSettings = {
     ...getDefaultSettings(dataDir),
+    codexHistoryIsolation: 'off' as const,
     automaticAccountSwitching: false,
     codexShareHistoryAcrossAccounts: shareHistoryAcrossAccounts
   }

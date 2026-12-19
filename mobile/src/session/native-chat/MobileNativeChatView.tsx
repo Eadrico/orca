@@ -156,7 +156,7 @@ export function MobileNativeChatView({
   const bottomPad = keyboardInset > 0 ? keyboardInset + insets.bottom : insets.bottom
   const rootStyle = [styles.root, { paddingBottom: bottomPad }]
   const { fontScale, pinchGesture } = useMobileNativeChatPinchGesture()
-  const { font, lineSpacing } = useNativeChatTextSettings()
+  const { font, lineSpacing, briefActivity } = useNativeChatTextSettings()
 
   const data = useMobileNativeChatTransientData(
     { folded, streaming, pending, imagePreviewsByMessageId },
@@ -217,9 +217,8 @@ export function MobileNativeChatView({
   const loadEarlierNearTop = hasMore && olderPages === 'idle' ? loadEarlier : undefined
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const { contentOffset } = e.nativeEvent
       recordScrollMetrics(e.nativeEvent)
-      if (contentOffset.y < 60 && scrollMayLoadEarlier()) {
+      if (e.nativeEvent.contentOffset.y < 60 && scrollMayLoadEarlier()) {
         loadEarlierNearTop?.()
       }
     },
@@ -240,6 +239,7 @@ export function MobileNativeChatView({
     settledTurns,
     turnJournal,
     thinking: turnIndicator?.thinking === true,
+    brief: briefActivity === true,
     activityText: turnIndicator?.activityText ?? null,
     retry: turnIndicator?.retry ?? null,
     stopping: turnIndicator?.stopping === true,

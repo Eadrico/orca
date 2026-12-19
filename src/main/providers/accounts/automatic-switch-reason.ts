@@ -1,3 +1,4 @@
+import { sameCodexHistorySettings } from '../../../shared/settings/codex-history-isolation'
 import type {
   ClaudeManagedAccount,
   CodexManagedAccount
@@ -68,8 +69,7 @@ export function sameAutomaticSwitchSettings(
     lane.hostId(latest) === lane.hostId(before) &&
     lane.accounts(latest) === lane.accounts(before) &&
     latest.providerAccountOrder?.[lane.provider] === before.providerAccountOrder?.[lane.provider] &&
-    (lane.provider !== 'codex' ||
-      latest.codexShareHistoryAcrossAccounts === before.codexShareHistoryAcrossAccounts)
+    (lane.provider !== 'codex' || sameCodexHistorySettings(latest, before))
   )
 }
 

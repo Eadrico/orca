@@ -39,11 +39,7 @@ import {
   getCodexTerminalServerIsolationSearchKeywords,
   getCodexTerminalServerIsolationTitle
 } from './runtime/codex-terminal-server-isolation-copy'
-import {
-  getCodexHistorySharingDescription,
-  getCodexHistorySharingSearchKeywords,
-  getCodexHistorySharingTitle
-} from './behavior/codex-history-sharing-copy'
+import { getCodexHistorySearchEntries } from './behavior/codex-history-sharing-copy'
 import {
   getDeleteAgentHistorySearchEntry,
   getDeleteOrcaChatsSearchEntry
@@ -220,11 +216,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     description: getAgentWorkspaceTrustDescription(),
     keywords: getAgentWorkspaceTrustSearchKeywords()
   },
-  {
-    title: getCodexHistorySharingTitle(),
-    description: getCodexHistorySharingDescription(),
-    keywords: getCodexHistorySharingSearchKeywords()
-  },
+  ...getCodexHistorySearchEntries(),
   { ...getDeleteOrcaChatsSearchEntry(), id: DELETE_ORCA_CHATS_SEARCH_ENTRY_ID },
   { ...getDeleteAgentHistorySearchEntry(), id: DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID },
   {

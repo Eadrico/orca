@@ -2254,7 +2254,9 @@
         "terminalControlledTooltip": "Desative Usar aparência da interface do terminal para personalizar isto.",
         "fontKeywordTypeface": "tipo de letra",
         "fontKeywordTypography": "tipografia",
-        "resetKeyword": "redefinir"
+        "resetKeyword": "redefinir",
+        "briefActivity": "Menos distrações",
+        "briefActivityDescription": "Mostra uma frase curta enquanto o agente trabalha. Perguntas e pedidos de aprovação continuam visíveis."
       },
       "editorTheme": {
         "light": "Tema claro do editor",
@@ -2798,6 +2800,15 @@
       "reasoningEffort": "Esforço de raciocínio",
       "search": {
         "duration": "duração"
+      },
+      "codexIsolation": {
+        "title": "Isolar histórico do Codex",
+        "all": "Todas as conversas",
+        "workers": "Apenas workers",
+        "off": "Desativado",
+        "allHelp": "Use uma conta gerenciada pelo Orca neste computador. Novas conversas e tarefas dos workers ficam no Orca. O histórico já compartilhado continua visível.",
+        "workersHelp": "Workers exigem uma conta gerenciada. As demais conversas usam a conta selecionada. O compartilhamento entre contas fica desativado.",
+        "offHelp": "As conversas usam o histórico da conta selecionada. A opção padrão do sistema grava no seu histórico pessoal do Codex."
       }
     },
     "followSymlinkedDirectoriesKeywords": {
@@ -3380,6 +3391,10 @@
           "badge": "selo",
           "unread": "não lido"
         }
+      },
+      "cleanInbox": {
+        "label": "Menos distrações",
+        "description": "Mostra os avisos do Bot Inbox em português, sem o código do plugin e o número da tarefa."
       }
     },
     "bots": {
@@ -29538,7 +29553,8 @@
       "deadline": "Reinicie até {{deadline}}. O Orca salva suas sessões antes de reiniciar.",
       "download": "Abrir downloads"
     },
-    "remoteUpdateBusy": "Este servidor já está sendo atualizado. Verifique novamente quando terminar."
+    "remoteUpdateBusy": "Este servidor já está sendo atualizado. Verifique novamente quando terminar.",
+    "personalReleaseNotes": "Receba avisos das versões oficiais e consulte as notas de cada versão."
   },
   "jira": {
     "connect": {
@@ -36467,5 +36483,19 @@
   "forms": {
     "required": "Este campo é obrigatório.",
     "port": "Insira uma porta entre 1 e 65535."
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "Executando uma etapa…",
+      "review": "Conferindo os resultados…",
+      "plan": "Atualizando o plano…",
+      "reply": "Preparando a resposta…",
+      "search": "Pesquisando na web…",
+      "edit": "Editando arquivos…",
+      "coordinate": "Consultando outro agente…",
+      "think": "Pensando no pedido…",
+      "read": "Lendo arquivos…",
+      "find": "Buscando nos arquivos…"
+    }
   }
 }

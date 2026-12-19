@@ -46,7 +46,7 @@ function emitActivityFor(
 }
 
 describe('ConversationTurnActivity across connectors', () => {
-  it('emits identical path-shortened text for Slack, Discord, Lark, and Telegram', async () => {
+  it('shortens local paths for every connector and withholds tool previews from Slack', async () => {
     const slack = (await emitActivityFor('slack', 'Bash', 'cat /Users/morgan/repo/app.ts'))[0]!
     const discord = (await emitActivityFor('discord', 'Bash', 'cat /Users/morgan/repo/app.ts'))[0]!
     const lark = (await emitActivityFor('lark', 'Bash', 'cat /Users/morgan/repo/app.ts'))[0]!
@@ -61,11 +61,11 @@ describe('ConversationTurnActivity across connectors', () => {
 
     const slackWire = toConnectorEvent(slack, CLOUD_FEATURES)
     const discordWire = toConnectorEvent(discord, CLOUD_FEATURES)
-    expect(slackWire).toMatchObject({ kind: 'activity', text: 'Running cat app.ts' })
+    expect(slackWire).toBeNull()
     expect(discordWire).toMatchObject({ kind: 'activity', text: 'Running cat app.ts' })
   })
 
-  it('emits path-shortened plan step titles for every connector', async () => {
+  it('shortens plan step titles locally and keeps them out of Slack', async () => {
     const larkEvents = await emitActivityFor('lark', 'TodoWrite', 'plan', [
       { content: 'Update /Users/morgan/repo/src/index.ts', status: 'in_progress' },
       { content: 'Check C:\\Users\\morgan\\repo\\config.json', status: 'pending' }
@@ -83,7 +83,14 @@ describe('ConversationTurnActivity across connectors', () => {
     const slackWithSteps = slackEvents.at(-1)!
     expect(larkWithSteps.steps).toEqual(expectedSteps)
     expect(slackWithSteps.steps).toEqual(expectedSteps)
-    expect(toConnectorEvent(slackWithSteps, CLOUD_FEATURES)).toMatchObject({
+    expect(toConnectorEvent(slackWithSteps, CLOUD_FEATURES)).toBeNull()
+    const discordWithSteps = (
+      await emitActivityFor('discord', 'TodoWrite', 'plan', [
+        { content: 'Update /Users/morgan/repo/src/index.ts', status: 'in_progress' },
+        { content: 'Check C:\\Users\\morgan\\repo\\config.json', status: 'pending' }
+      ])
+    ).at(-1)!
+    expect(toConnectorEvent(discordWithSteps, CLOUD_FEATURES)).toMatchObject({
       kind: 'activity',
       text: 'Updating the plan',
       steps: expectedSteps

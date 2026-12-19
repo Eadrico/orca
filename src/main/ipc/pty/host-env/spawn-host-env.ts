@@ -1,4 +1,9 @@
 import { readPersistedWindowsPathSegmentsAsync } from '../../../pty/environment/windows-environment-path'
+import { isolatesCodexHistory } from '../../../../shared/settings/codex-history-isolation'
+import {
+  requirePrivateCodexHome,
+  detachLinkedCodexRollout
+} from '../../../codex/history/codex-private-history'
 import { getClaudeAgentViewService } from '../../../claude/agent-view/agent-view-service'
 import type { AgentProviderSessionMetadata } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
@@ -16,7 +21,6 @@ import {
   awaitWslAgentPluginGuestReadiness,
   loadWslHookRelayManager
 } from '../../../agent-hooks/wsl-relay/lazy-wsl-hook-relay'
-import type { CodexSessionResumePreparation } from '../../../codex/history/resume/codex-session-resume-home'
 import type { CodexAccountSelectionTarget } from '../../../../shared/agent-accounts/codex/codex-selection-lane'
 import { isSafePtySessionId } from '../../../daemon/sessions/pty-session-id'
 import type { IPtyProvider } from '../../../providers/pty/provider-contract'
@@ -34,49 +38,17 @@ import {
   shouldSkipCodexHomeEnvForWindowsShell,
   shouldStripInheritedOrcaCodexHome
 } from './codex-home'
-import {
-  bindCodexResumeDispatchValidator,
-  shouldSkipCodexResumePrep,
-  type CodexResumeLaunch,
-  type PrepareCodexResumeHomeArgs,
-  type PreparedCodexResumeHome
-} from './codex-resume'
+import { bindCodexResumeDispatchValidator, shouldSkipCodexResumePrep } from './codex-resume'
 import { inheritOmpLaunchEnvironment } from './omp-launch-environment'
 import { promoteAgentTeamsShimPath } from './path'
 import type { GetSelectedCodexHomePath } from './types'
 import { clearProviderPtyState } from '../provider/state-cleanup'
 
-export type PtySpawnCodexResumeDeps = {
-  prepareCodexResumeHome: (args: PrepareCodexResumeHomeArgs) => PreparedCodexResumeHome | null
-  resolveCodexResumeLaunch: (
-    command: string | undefined,
-    prepared: PreparedCodexResumeHome
-  ) => Promise<CodexResumeLaunch>
-  noCodexResumeLaunch: (command: string | undefined) => CodexResumeLaunch
-  reconcileSharedRuntimeResumeHome: (
-    resumeHome: Extract<CodexSessionResumePreparation, { outcome: 'resume' }>,
-    resolveCurrent: () => string | null | Promise<string | null>
-  ) => Promise<string>
-  stripSequencedStartupResumeArgv: <T extends Record<string, string> | undefined>(
-    env: T,
-    launch: CodexResumeLaunch
-  ) => T
-}
-
-export type PtySpawnHostEnv = {
-  codexResumeLaunch: CodexResumeLaunch
-  launchCommand: string | undefined
-  /** Environment before host injection; window commits report this snapshot. */
-  baseEnv: Record<string, string> | undefined
-  env: Record<string, string> | undefined
-  selectedCodexHomePath: string | null
-  codexResumeHomeSelected: boolean
-  skipCodexHomeEnv: boolean
-  stripInheritedOrcaCodexHome: boolean
-  validateCodexResumeDispatch?: () => void
-}
+import type { PtySpawnCodexResumeDeps, PtySpawnHostEnv } from './spawn-codex-contract'
+export type { PtySpawnCodexResumeDeps, PtySpawnHostEnv } from './spawn-codex-contract'
 
 type PtySpawnHostEnvArgs = {
+  worker?: boolean
   launchAgent: TuiAgent | undefined
   command: string | undefined
   resumeProviderSession: AgentProviderSessionMetadata | undefined
@@ -138,6 +110,7 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
     ? null
     : deps.prepareCodexResumeHome({
         launchAgent: args.launchAgent,
+        worker: args.worker,
         providerSession: args.resumeProviderSession,
         target,
         // Client-supplied CODEX_HOME can bypass host resume preparation.
@@ -190,6 +163,20 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
   const validateCodexResumeDispatch = skipResumePrep
     ? undefined
     : bindCodexResumeDispatchValidator(codexResumeHome, selectedCodexHomePath)
+  const settings = deps.getSettings?.()
+  if (
+    !args.preAdopted &&
+    !args.attachOnlyView &&
+    (!args.resumeProviderSession || !skipResumePrep) &&
+    launchesCodex &&
+    settings &&
+    isolatesCodexHistory(settings, args.worker === true)
+  ) {
+    await requirePrivateCodexHome(selectedCodexHomePath, baseEnv)
+    if (selectedCodexHomePath && codexResumeHome && args.resumeProviderSession) {
+      await detachLinkedCodexRollout(selectedCodexHomePath, args.resumeProviderSession.id)
+    }
+  }
   // Its pending check reads the home's state DB, which starts a stopped distro's UNC home (E9).
   if (
     launchesCodex &&

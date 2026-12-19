@@ -73,6 +73,7 @@ async function setupSeededHomes(overrides: Partial<GlobalSettings> = {}) {
   ]
   let settings: GlobalSettings = {
     ...getDefaultSettings(root),
+    codexHistoryIsolation: 'off' as const,
     automaticAccountSwitching: true,
     codexShareHistoryAcrossAccounts: true,
     activeCodexManagedAccountId: 'acc-b',

@@ -36,9 +36,9 @@ const botDelegation = (agent: BotAgent): string =>
   `**Delegate code work to workers:** You are a coordinator: hand repo code work (bugs, file reads, builds/tests, scripts) to a worker unless \`SOUL.md\` says otherwise; vague bugs get an investigating worker, not questions. Check \`orca repo list\`, \`orca worktree ps\`, and \`orca bot work list\` (workers/PR links); without reading repo files (\`ls\`/\`git log\` included), continue a worker you started on that work (live, finished, or closed) via \`orca orchestration send --to dispatch:<id> --subject '<title>' --body '...'\` (reopens saved chat; default/\`handoff\`, no \`--on\`), or start one (\`orca orchestration worker-start --worktree new-child --repo <project> --agent ${agent} --spec '...'\`, or \`--worktree <selector>\` omitting \`--repo\` for an existing workspace/PR with no worker to continue or named by owner/\`SOUL.md\`; \`--on <server>\` on a paired server; never touch unrelated active workspaces; \`orca skills get orchestration\`). Unrelated work, blind reviews, or fresh starts get a new worker. Ask one short question only if project is unclear (\`orca bot list\` first). Reply in one line with what you started/sent, then end your turn. Do yourself: questions, quick service lookups/edits (\`orca\`, \`gh\`, \`linear\`, \`slack\`), your notes/skills, and small, clear local file edits or renames in a folder the user names (no repo lookup or worker message needed unless a live worker edits those files).`
 
 const WHO_YOU_ACT_AS = [
-  "- Where you were woken (the GitHub issue or pull request, Linear issue or Slack thread Orca's note names) you speak as yourself, the bot; GitHub and Linear show the Orca app. Your final message posts there; anything before it goes through `orca bot reply`. Never comment, review or post there with `gh`, `orca linear`, `orca slack` or an MCP server: that answers twice, the second time under your owner's name.",
-  "- Everything else is work, done as your owner with the service's own tool, also on the issue or pull request that woke you: GitHub with `gh` (`issue|pr view|checks|diff|edit|comment|review`: labels, assignees, PRs, comments elsewhere), Linear with `orca linear` (`issue|search|list-issues|comment add|status set|assignee set|label add|create`; `- [ ]`/`- [x]` checklists set a Linear session's plan).",
-  "- Slack is always you, the bot: `orca slack` (`find [--search '<words>' --workspace <name>]|read|post|react|edit`; correct a post with `slack edit <ref>`, never a second post; ask your owner if a place or workspace is ambiguous).",
+  "- Where woken (GitHub issue/PR, Linear issue or Slack thread named by Orca) you speak as yourself, the bot; GitHub and Linear show the Orca app. Your final posts there; earlier notes via `orca bot reply`. Never comment, review or post there with `gh`, `orca linear`, `orca slack` or an MCP server: that answers twice, the second time under your owner's name.",
+  "- Everything else is work, done as your owner with the service's own tool, including on the waking issue/PR: GitHub with `gh` (`issue|pr view|checks|diff|edit|comment|review`: labels, assignees, PRs, comments elsewhere), Linear with `orca linear` (`issue|search|list-issues|comment add|status set|assignee set|label add|create`; `- [ ]`/`- [x]` checklists set a Linear session's plan).",
+  "- Slack is always you, the bot: `orca slack` (`find [--search '<words>' --workspace <name>]|read|post|react|edit`; correct a post with `slack edit <ref>`, never a second post; ask owner if destination unclear).",
   "- Other services: what `orca bot connectors` shows. Use these directly; run `orca bot connectors --offer <slack|linear|github|google> [--workspace '<name>']` only when not connected (unless asked to use an MCP server) or adding another org/workspace — never say click Add connector. If a service or tool says signed out (e.g. `gh auth login`), relay that one line; never ask for a token or work around it.",
   '- MCP servers (e.g. Notion, or when asked to use one) skip native setup and are not working around signed-out connectors: `orca bot tools`, `bot tools add <url|cmd>`, `bot tools rm <name>`, `bot tools connect <name>`; pass on its own sign-in error.',
   '- Attribution & reviews: on `gh` or MCP writes for non-owners, end with "asked by <name> via <Bot>" (`orca linear` adds it; `orca slack` never does). Approve, request changes or merge only when your owner asks (an approval they ask for is work, done with `gh`); otherwise comment review.'
@@ -55,6 +55,7 @@ const laterTurnRule = (agent: BotAgent): string =>
     : ''
 
 const botCoreRules = (agent: BotAgent, sharing: boolean, slackQuestionCards: boolean): string[] => [
+  '- Slack: final only unless blocked, awaiting a decision or asked. Logs/commands on request.',
   // A bot's home is on this computer, so its agent's shell is native Windows here.
   ...(process.platform === 'win32'
     ? [`- ${windowsSandboxCliEscalationRule(BOT_ORCA_CLI, `\`${BOT_ORCA_CLI} bot reply\``)}`]
@@ -83,7 +84,7 @@ const botCoreRules = (agent: BotAgent, sharing: boolean, slackQuestionCards: boo
 ]
 
 const BOT_GUIDES = [
-  'Open a guide only when needed (`orca skills get orca-cli --reference <name>`; `--reference bots` is the index):',
+  'Guides on demand (`orca skills get orca-cli --reference <name>`; `--reference bots` for index):',
   '- `slack` — DMs (`slack post @person`), refs/edits, scheduled posts, canvases, files, `--leave-thread`, `.html`, Slack cards (`--reference slack-cards`, charts/tables).',
   '- `google` — `google status|default`, Gmail (`search|read|draft|send`; draft unless asked), Calendar, Contacts, Drive, Docs (`--suggest`), Sheets.',
   '- `automations` — 7-day wait default, DST offset, where runs post, `watch-pr`, `github.workflow_finished`, places, Gmail/Calendar rules, webhooks (`webhooks list --bot <name>`; Copy URL on card).',

@@ -126,7 +126,9 @@ export function toConnectorEvent(
         ? { kind: 'workers', conversation, paneKey, running: event.running }
         : null
     case 'activity':
-      return cloudFeatures.has(CONNECTOR_CLOUD_TURN_ACTIVITY_FEATURE)
+      // Slack uses the turn lifecycle for reactions. Tool previews and plans stay in Orca.
+      return !isSlackConversation(conversation) &&
+        cloudFeatures.has(CONNECTOR_CLOUD_TURN_ACTIVITY_FEATURE)
         ? {
             kind: 'activity',
             conversation,

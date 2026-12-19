@@ -40,6 +40,7 @@ export type PluginRuntimeDelegate = {
   ): Promise<{ accepted: boolean }>
   dispatchPluginNotification(input: {
     pluginId: string
+    cleanBotInbox?: boolean
     title: string
     body?: string
   }): Promise<{ delivered: boolean }>
@@ -114,7 +115,20 @@ export function bindPluginHostServices(input: {
       const result = await delegate.sendTerminal(terminalId, action, { inputKind: 'driving' })
       return { accepted: result.accepted }
     },
-    dispatchPluginNotification: (notification) => delegate.dispatchPluginNotification(notification),
+    dispatchPluginNotification: (notification) => {
+      const { pluginId } = notification
+      if (
+        pluginId !== 'local.bot-inbox' ||
+        declared.get('cleanNotifications')?.type !== 'boolean'
+      ) {
+        return delegate.dispatchPluginNotification(notification)
+      }
+      const settings = new PluginKvStore(pluginsDataDir, pluginId, 'settings.json')
+      return delegate.dispatchPluginNotification({
+        ...notification,
+        cleanBotInbox: settings.get('cleanNotifications') === true
+      })
+    },
     storage: {
       get: (key, itemKey) => new PluginKvStore(pluginsDataDir, key, 'storage.json').get(itemKey),
       set: (key, itemKey, value) =>

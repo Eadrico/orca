@@ -130,7 +130,7 @@ export function NativeChatMessageList({
   const loadedMessageIds = useMemo(() => new Set(saved.map(({ id }) => id)), [saved])
   const taskListPredecessors = useNativeChatTaskListPredecessors(messages)
   const { liveTurnKey } = turnRows
-  const shown = useNativeChatShownRows(turnRows)
+  const shown = useNativeChatShownRows(turnRows, working, receipts, turnActivity?.text)
   const { messages: rows, turnKeys, structureMessages } = shown
   const latestTurnKey = turnKeys.findLast((key) => key !== undefined)
   const showTurnDiffs = useAppStoreKey('settings', nativeChatShowsTurnDiffSummary)
@@ -186,7 +186,7 @@ export function NativeChatMessageList({
       tailRow,
       thinking: turnStatuses.active?.thinking === true,
       stopping,
-      activityText: turnActivity?.text,
+      ...shown.line,
       retry: turnActivity?.retry ?? null,
       waitingFor,
       delivering
@@ -394,7 +394,7 @@ export function NativeChatMessageList({
           {workerChip}
           <NativeChatDockedTaskList
             key={session.sessionId}
-            messages={turnRows.structureMessages ?? turnRows.messages}
+            messages={shown.line.brief ? [] : (turnRows.structureMessages ?? turnRows.messages)}
             turnKeys={turnRows.turnKeys}
             inline={scope.inSheet}
           />

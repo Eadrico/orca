@@ -274,7 +274,9 @@
         "terminalControlledTooltip": "変更するには「ターミナルの外観に合わせる」をオフにしてください。",
         "fontKeywordTypeface": "書体",
         "fontKeywordTypography": "タイポグラフィ",
-        "resetKeyword": "リセット"
+        "resetKeyword": "リセット",
+        "briefActivity": "作業表示を簡略化",
+        "briefActivityDescription": "Agentの作業中は短い状況説明を表示します。質問と承認リクエストは引き続き表示されます。"
       },
       "editorTheme": {
         "light": "エディターのライトテーマ",
@@ -35812,5 +35814,19 @@
   "forms": {
     "required": "この項目は必須です。",
     "port": "1 から 65535 までのポート番号を入力してください。"
+  },
+  "chat": {
+    "briefActivity": {
+      "step": "作業を進めています…",
+      "review": "結果を確認しています…",
+      "plan": "計画を更新しています…",
+      "reply": "返信を準備しています…",
+      "search": "ウェブを検索しています…",
+      "edit": "ファイルを編集しています…",
+      "coordinate": "別のAgentに確認しています…",
+      "think": "依頼の内容を検討しています…",
+      "read": "ファイルを読んでいます…",
+      "find": "ファイルを検索しています…"
+    }
   }
 }

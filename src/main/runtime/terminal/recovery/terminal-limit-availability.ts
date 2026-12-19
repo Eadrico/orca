@@ -18,7 +18,7 @@ const routes = new Map<Provider, RegExp>([
   ['claude', /^(activeClaudeManagedAccountId(sByRuntime)?|claudeManagedAccounts)$/],
   [
     'codex',
-    /^(activeCodexManagedAccountId(sByRuntime)?|codexManagedAccounts|codexShareHistoryAcrossAccounts)$/
+    /^(activeCodexManagedAccountId(sByRuntime)?|codexManagedAccounts|codexShareHistoryAcrossAccounts|codexHistoryIsolation)$/
   ],
   ['antigravity', /^antigravityChatAuth$/]
 ])

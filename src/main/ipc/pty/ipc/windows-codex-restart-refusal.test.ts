@@ -37,7 +37,7 @@ it.each(['original writer is unproven', 'destination lock folder is a file'])(
         probe.mockResolvedValue({ answer: 'held' })
       }
       const { prepareCodexSessionResumeForLaunch } = createCodexSessionResumeLaunchPreparation({
-        getSettings: () => getDefaultSettings(dataDir),
+        getSettings: () => ({ ...getDefaultSettings(dataDir), codexHistoryIsolation: 'off' }),
         getRuntimeHome: () => ({
           getHostCodexHomePathsForSessionDiscovery: () => [home],
           getRetainedHostCodexHookHomePaths: () => [home],
@@ -89,7 +89,7 @@ it('restarts the old session in its original home when the post-stop lock wait f
     await symlink(sharedSessions, join(home, 'sessions'), 'junction')
     await symlink(sharedSessions, join(target, 'sessions'), 'junction')
     const { prepareCodexSessionResumeForLaunch } = createCodexSessionResumeLaunchPreparation({
-      getSettings: () => getDefaultSettings(dataDir),
+      getSettings: () => ({ ...getDefaultSettings(dataDir), codexHistoryIsolation: 'off' }),
       getRuntimeHome: () => ({
         getHostCodexHomePathsForSessionDiscovery: () => [home, target],
         getRetainedHostCodexHookHomePaths: () => [home],
@@ -250,6 +250,7 @@ it('keeps the old native Windows Codex PTY when its resume cannot be verified', 
       getSettings: () => ({
         ...getDefaultSettings(dataDir),
         terminalWindowsShell: 'powershell.exe',
+        codexHistoryIsolation: 'off',
         codexShareHistoryAcrossAccounts: true
       }),
       transitionSpawnHiddenRendererPtyDeliveryState: () => {},

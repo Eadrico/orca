@@ -115,12 +115,14 @@ export function UpdateAvailableRichContent({
 export function UpdateAvailableSimpleContent({
   version,
   releaseUrl,
+  upstreamRelease,
   onUpdate,
   onClose,
   externallyManaged = false
 }: {
   version: string
   releaseUrl?: string
+  upstreamRelease?: boolean
   onUpdate: () => void
   onClose: () => void
   externallyManaged?: boolean
@@ -142,7 +144,7 @@ export function UpdateAvailableSimpleContent({
           value0: version
         })}
       </p>
-      {externallyManaged ? (
+      {upstreamRelease ? null : externallyManaged ? (
         <ExternallyManagedNote />
       ) : (
         reassuranceSeen && (

@@ -482,7 +482,14 @@ describe('codex bulk restart lifecycle, consent binding, and retargeting invaria
       }
     })
 
-    useAppStore.setState({ codexRestartNoticeByPtyId: {} })
+    useAppStore.setState({
+      settings: {
+        ...getDefaultSettings('/tmp'),
+        codexHistoryIsolation: 'off',
+        codexShareHistoryAcrossAccounts: true
+      },
+      codexRestartNoticeByPtyId: {}
+    })
     await expect(
       notifyWindowsCodexRestartKeptOldAccount('pty-1', 'codex', 'pty-old')
     ).resolves.toBe(false)

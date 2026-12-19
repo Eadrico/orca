@@ -35,12 +35,17 @@ async function installReplacingIfPresent(
   await ((await lstatIfPresent(targetPath)) ? replaceStaleTarget(targetPath, install) : install())
 }
 
-async function installRolloutIntoHome(transcriptPath: string, targetHome: string): Promise<void> {
+async function installRolloutIntoHome(
+  transcriptPath: string,
+  targetHome: string,
+  privateCopy?: boolean
+): Promise<void> {
   await prepareCodexAccountRestartResume({
     // <home>/sessions/<yyyy>/<mm>/<dd>/rollout-*.jsonl
     sourceHome: resolve(transcriptPath, '../../../../..'),
     transcriptPath,
     targetHome,
+    privateCopy,
     systemCodexHomePath: getSystemCodexHomePath()
   })
 }
@@ -52,6 +57,7 @@ export async function moveCodexThreadIntoAccountHome(args: {
   /** Where the chat last ran; searched before every other known Codex home. */
   fromHome: string
   toHome: string
+  privateCopy?: boolean
 }): Promise<void> {
   const inTarget = await resolveSessionFilePath('codex', args.threadId, {
     codexSessionsDirs: [join(args.toHome, 'sessions')],
@@ -74,7 +80,7 @@ export async function moveCodexThreadIntoAccountHome(args: {
     if (sourceStats.size === 0n || sourceStats.mtimeNs <= targetStats.mtimeNs) {
       return
     }
-    const install = () => installRolloutIntoHome(transcriptPath, args.toHome)
+    const install = () => installRolloutIntoHome(transcriptPath, args.toHome, args.privateCopy)
     // The plain moves aside first: Codex reads it before a `.zst`, so one left behind would win.
     await replaceStaleTarget(inTarget, () =>
       installReplacingIfPresent(rolloutTwinPath(inTarget), install)
@@ -123,7 +129,7 @@ export async function moveCodexThreadIntoAccountHome(args: {
   ) {
     return
   }
-  const install = () => installRolloutIntoHome(transcriptPath, args.toHome)
+  const install = () => installRolloutIntoHome(transcriptPath, args.toHome, args.privateCopy)
   if (inTarget && replaceTargetCompressed) {
     // An older plain twin moves aside first, or Codex would read it before the newer `.zst`.
     await installReplacingIfPresent(rolloutTwinPath(inTarget), () =>

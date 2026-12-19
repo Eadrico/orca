@@ -1,5 +1,6 @@
+import type { BotGroupTurnProps } from './bot-group-turn-props'
+import { useBotGroupBriefActivity } from './use-bot-group-brief-activity'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
-import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { useTranslate } from '@/i18n/use-translate'
 import { memo, useCallback, useMemo } from 'react'
 import { useBotGroupTurnRows } from './use-bot-group-turn-rows'
@@ -27,14 +28,12 @@ import {
   botGroupSavedTurnStatus,
   botGroupTurnHasSavedEnd,
   readBotGroupDisplayTurn,
-  type BotGroupMessage,
-  type BotGroupTurn as Turn,
   withBotGroupTurnAnswer
 } from '../../../../shared/bots/bot-group'
 import type { BotGroupSession } from './BotGroupSessionReader'
 import type { NativeChatTurnStatus } from '../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
 
-import { BotGroupTranscriptOwner, type useBotGroupFileContexts } from './BotGroupTranscriptOwner'
+import { BotGroupTranscriptOwner } from './BotGroupTranscriptOwner'
 import {
   useNativeChatExplicitFileOpener,
   useNativeChatFileLinkClick
@@ -45,32 +44,11 @@ import { NativeChatBotAnswerContext } from '../native-chat/messages/rows/native-
 import { NativeChatReplyBotContext } from '../native-chat/composer/reply/native-chat-reply-context'
 import type { CommentMarkdownLinkClickHandler } from '@/components/comment-markdown/comment-markdown-element-renderers'
 import { routeNativeChatHref } from '../../../../shared/native-chat/file-access/native-chat-href-routing'
-import type { BotGroupRoomLinks } from './use-bot-group-room-links'
-import { type BotGroupTranscriptRows, useBotGroupTranscriptRows } from './bot-group-transcript-rows'
+import { useBotGroupTranscriptRows } from './bot-group-transcript-rows'
 import { botCodedText } from '../../../../shared/bots/bot-failure-copy'
 import { isQuietBotGroupWake } from '../../../../shared/bots/bot-group-quiet-wake'
 import { BotGroupPeerRequestLine } from './BotGroupPeerRequestLine'
 const noItems: never[] = []
-
-type BotGroupTurnProps = {
-  /** The group's host, which runs its members. */
-  hostId: ExecutionHostId
-  groupId?: string
-  threadId?: string
-  turn: Turn
-  line?: BotGroupMessage
-  detached?: true
-  files: ReturnType<typeof useBotGroupFileContexts> extends Map<string, infer Context>
-    ? Context | null
-    : never
-  roomLinks: BotGroupRoomLinks
-  roomRows: BotGroupTranscriptRows
-  tabId: string
-  isVisible: boolean
-  onStop: (botId: string) => void
-  onReply: (botId: string) => void
-  scrollMessageToTop: (element: HTMLElement) => void
-}
 
 // The session changes with every delta. The journal keeps each unchanged reply's rows stable.
 export const BotGroupTurn = memo(function BotGroupTurn({
@@ -230,7 +208,12 @@ const BotGroupTurnContent = memo(function BotGroupTurnContent({
   })
   useBotGroupTranscriptRows(roomRows, turn.operationId, quiet ? noItems : scope.messages, replyBot)
   const subagentOpen = scope.agentId !== null
-  const scopeMessages = scope.messages
+  const { messages: scopeMessages, label } = useBotGroupBriefActivity(
+    scope.messages,
+    turn.operationId,
+    projection.receipts,
+    working && !subagentOpen
+  )
   const subagentHeads = scope.heads
   const expandedKeys = useMemo(
     () => (expanded ? new Set([turn.operationId]) : new Set<string>()),
@@ -352,7 +335,7 @@ const BotGroupTurnContent = memo(function BotGroupTurnContent({
           <NativeChatWorkingStatus
             bot={{ name: turn.botName, src, outfit, fallback: botFallback(bot), showName: true }}
             {...status}
-            pendingLabel={pendingLabel}
+            pendingLabel={pendingLabel ?? label}
             workedSeconds={
               membershipEnded || waiting || rejection || savedEnded ? 0 : status.workedSeconds
             }

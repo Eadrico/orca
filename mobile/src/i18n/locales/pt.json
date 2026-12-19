@@ -1747,6 +1747,18 @@
       "waitingOnTasks_one": "Aguardando a conclusão de {{count}} tarefa em segundo plano",
       "waitingOnTasks_other": "Aguardando a conclusão de {{count}} tarefas em segundo plano",
       "waitingOnTasks_many": "Aguardando a conclusão de {{count}} tarefas em segundo plano"
+    },
+    "briefActivity": {
+      "step": "Executando uma etapa…",
+      "review": "Conferindo os resultados…",
+      "plan": "Atualizando o plano…",
+      "reply": "Preparando a resposta…",
+      "search": "Pesquisando na web…",
+      "edit": "Editando arquivos…",
+      "coordinate": "Consultando outro agente…",
+      "think": "Pensando no pedido…",
+      "read": "Lendo arquivos…",
+      "find": "Buscando nos arquivos…"
     }
   },
   "common": {
@@ -5193,7 +5205,10 @@
       "spacingCompact": "Compacto",
       "spacingDefault": "Padrão",
       "spacingRelaxed": "Amplo",
-      "reset": "Restaurar configurações de texto"
+      "layout": "Layout",
+      "resetAppearance": "Redefinir aparência da conversa",
+      "briefActivity": "Menos distrações",
+      "briefActivityDescription": "Mostra uma frase curta enquanto o agente trabalha. Perguntas e pedidos de aprovação continuam visíveis."
     },
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Não foi possível carregar as configurações de entrega. Reabra esta tela para tentar novamente.",

@@ -92,6 +92,7 @@ function createCodexAdapter(context: StructuredAgentAdapterContext): StructuredA
         codexStructuredLaunchPart({
           resolveLaunchArgs: () => deps.resolveLaunchArgs('codex'),
           savedSession: savedProviderTurns(context),
+          isolateHistory: deps.isolateCodexHistory,
           ...(deps.prepareLaunchAccountHome
             ? { prepareLaunchAccountHome: deps.prepareLaunchAccountHome }
             : {}),
